@@ -65,30 +65,18 @@
     <string name="menu_ab_perf_mode_summary">Acelerar atualizações ao custo de desempenho do dispositivo</string>
     <string name="menu_ab_perf_mode_summary_charging">Ativado automaticamente enquanto carrega</string>
     <string name="menu_update_recovery">Atualizar recuperação</string>
-    <string name="menu_update_recovery_summary">Atualizar partição de recuperação juntamente com o SO</string>
+    <string name="toast_forced_update_recovery">Não é possível desativar as atualizações da recuperação DerpFest neste dispositivo.</string>
     <string name="snack_updates_found">Não foram encontradas atualizações</string>
     <string name="snack_no_updates_found">Não foram encontradas novas atualizações</string>
     <string name="snack_download_failed">A transferência falhou. Por favor, verifique a sua ligação à internet e tente novamente.</string>
     <string name="snack_download_verification_failed">A verificação da atualização falhou.</string>
     <string name="snack_download_verified">Transferência concluída.</string>
     <string name="snack_update_not_installable">Esta atualização não pode ser instalada por cima da compilação atual.</string>
-    <string name="header_android_version">Android <xliff:g id="version" example="16">%1$s</xliff:g></string>
-    <string name="build_date">Data de compilação</string>
-    <string name="security_update">Atualização de segurança</string>
-    <string name="show_changelog">Alterações recentes</string>
-    <string name="report_issues">Reportar problemas</string>
-    <string name="header_review_updates">Rever atualizações e alterações recentes em</string>
-    <string name="found_bug">Encontrou um erro? Reporte com o nosso guia de relatórios de erro:</string>
-    <string name="updates_zero_state_title">Sem atualizações disponíveis</string>
-    <string name="updates_zero_state_description">Novas compilações para este dispositivo aparecerão aqui, quando disponíveis.</string>
-    <string name="list_build_version">LineageOS <xliff:g id="version" example="14.1">%1$s</xliff:g></string>
-    <string name="list_build_version_date">LineageOS <xliff:g id="version" example="14.1">%1$s</xliff:g> - <xliff:g id="date" example="July 11, 2017">%2$s</xliff:g></string>
-    <string name="list_update_size">Tamanho da atualização: <xliff:g id="size" example="1.34 GB">%1$s</xliff:g></string>
-    <string name="list_security_update">Atualização de segurança: <xliff:g id="date" example="Jan 2026">%1$s</xliff:g></string>
-    <string name="list_major_android_upgrade">Atualização principal do Android</string>
-    <string name="list_full_install">Instalação completa: Segura para instalar sobre qualquer compilação anterior</string>
-    <string name="list_major_upgrade_recovery_install">As atualizações principais de <xliff:g id="brand_name" example="LineageOS">%1$s</xliff:g> devem ser instaladas manualmente. Consulte o guia do seu dispositivo para continuar.</string>
-    <string name="list_downgrade_blocked">Esta compilação é mais antiga do que o sistema instalado e não pode ser aplicada.</string>
+    <string name="header_title_text">DerpFest\n%1$s</string>
+    <string name="header_android_version">Android <xliff:g id="version" example="7.1.2">%1$s</xliff:g></string>
+    <string name="header_last_updates_check">Última verificação: <xliff:g id="date" example="1 January 1970">%1$s</xliff:g> (<xliff:g id="time" example="01:23">%2$s</xliff:g>)</string>
+    <string name="list_build_version">DerpFest <xliff:g id="version" example="14.1">%1$s</xliff:g></string>
+    <string name="list_build_version_date">DerpFest <xliff:g id="version" example="14.1">%1$s</xliff:g> - <xliff:g id="date" example="July 11, 2017">%2$s</xliff:g></string>
     <string name="list_download_progress_newer"><xliff:g id="filesize_without_unit" example="12.2">%1$s</xliff:g> de <xliff:g id="filesize_without_unit" example="310 MB">%2$s</xliff:g></string>
     <string name="list_download_progress_eta_newer"><xliff:g id="filesize_without_unit" example="12.2">%1$s</xliff:g> de <xliff:g id="filesize_without_unit" example="310 MB">%2$s</xliff:g> (<xliff:g id="eta" example="3 minutes left">%3$s</xliff:g>)</string>
     <string name="list_verifying_update">A verificar atualização</string>
@@ -126,8 +114,10 @@
     <string name="new_updates_channel_title">Novas atualizações</string>
     <string name="ongoing_channel_title">Transferências em curso</string>
     <string name="update_failed_channel_title">A atualização falhou</string>
-    <string name="local_update_import">Instalar atualização local</string>
-    <string name="local_update_import_summary">Selecione o ficheiro de atualização a instalar</string>
+    <string name="info_dialog_title">Sabias que?</string>
+    <string name="info_dialog_message">As atualizações do DerpFest são pacotes de instalação completa. Isso significa que podes  instalar apenas a última atualização, mesmo que tenhas ignorado alguns deles!</string>
+    <string name="info_dialog_ok">Obrigado pela informação!</string>
+    <string name="local_update_import">Atualização local</string>
     <string name="local_update_import_progress">A importar a atualização local\u2026</string>
     <string name="local_update_import_success_title">Atualização importada</string>
     <string name="local_update_import_success_message">Data de compilação: <xliff:g id="build_date" example="Apr 27">%1$s</xliff:g>\n\nToque na atualização importada para ver as ações disponíveis.</string>

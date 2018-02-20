@@ -64,30 +64,18 @@
     <string name="menu_ab_perf_mode_summary">خێراکردنی نوێکارییەکان لەسەر حیسابی توانستی ئامێر</string>
     <string name="menu_ab_perf_mode_summary_charging">خۆکارانە چالاک دەبێت لە کاتی بارگاویکردنەوە لە کارەبادا</string>
     <string name="menu_update_recovery">نوێکردنەوەی Recovery (Recovery)</string>
-    <string name="menu_update_recovery_summary">نوێکردنەوەی بەشی Recovery هاوکات لەگەڵ سیستمدا</string>
+    <string name="toast_forced_update_recovery">ناتوانرێت نوێکردنەوەی DerpFest Recovery لەم ئامێرەدا ناچالاک بکرێت.</string>
     <string name="snack_updates_found">نوێکاری نوێ دۆزرایەوە</string>
     <string name="snack_no_updates_found">هیچ نوێکارییەک نەدۆزرایەوە</string>
     <string name="snack_download_failed">داگرتن سەرکەوتوو نەبوو. تکایە هێڵی ئینتەرنێتەکەت بپشکنە و دواتر هەوڵ بدەرەوە.</string>
     <string name="snack_download_verification_failed">پشکنینی نوێکاری سەرکەوتوو نەبوو.</string>
     <string name="snack_download_verified">داگرتن تەواو بوو.</string>
     <string name="snack_update_not_installable">ئەم نوێکارییە ناتوانرێت لەسەر ئەم وەشانەی ئێستا دابمەزرێنرێت.</string>
-    <string name="header_android_version">ئەندرۆید <xliff:g id="version" example="16">%1$s</xliff:g></string>
-    <string name="build_date">بەرواری دروستکردن</string>
-    <string name="security_update">نوێکاریی ئاسایش</string>
-    <string name="show_changelog">گۆڕانکارییە نوێیەکان</string>
-    <string name="report_issues">ڕاپۆرتکردنی کێشەکان</string>
-    <string name="header_review_updates">پێداچوونەوە بە نوێکارییەکان و گۆڕانکارییە نوێیەکان لەسەر</string>
-    <string name="found_bug">کێشەت دۆزیوەتەوە؟ بەپێی ڕێبەری ڕاپۆرتکردنی کێشەکان ڕاپۆرتی بکە:</string>
-    <string name="updates_zero_state_title">هیچ نوێکارییەک بەردەست نییە</string>
-    <string name="updates_zero_state_description">وەشانە نوێیەکان بۆ ئەم ئامێرە لێرە دەردەکەون کاتێک بەردەست دەبن.</string>
-    <string name="list_build_version">LineageOS %1$s</string>
-    <string name="list_build_version_date">LineageOS %1$s - %2$s</string>
-    <string name="list_update_size">قەبارەی نوێکاری: <xliff:g id="size" example="1.34 GB">%1$s</xliff:g></string>
-    <string name="list_security_update">نوێکاریی ئاسایش: <xliff:g id="date" example="Jan 2026">%1$s</xliff:g></string>
-    <string name="list_major_android_upgrade">نوێکاریی سەرەکیی ئەندرۆید</string>
-    <string name="list_full_install">دامەزراندنی تەواو: پارێزراوە بۆ دامەزراندن لەسەر هەر وەشانێکی پێشوو</string>
-    <string name="list_major_upgrade_recovery_install">نوێکارییە سەرەکییەکانی وەشانی <xliff:g id="brand_name" example="LineageOS">%1$s</xliff:g> دەبێت بە دەست دابمەزرێنرێن. سەردانی ڕێبەری ئامێرەکەت بکە بۆ بەردەوامبوون.</string>
-    <string name="list_downgrade_blocked">ئەم وەشانە کۆنترە لە سیستمی دامەزراو و ناتوانرێت جێبەجێ بکرێت.</string>
+    <string name="header_title_text">DerpFest\n%1$s</string>
+    <string name="header_android_version">ئەندرۆید %1$s</string>
+    <string name="header_last_updates_check">دواین پشکنین: %1$s (%2$s)</string>
+    <string name="list_build_version">DerpFest %1$s</string>
+    <string name="list_build_version_date">DerpFest %1$s - %2$s</string>
     <string name="list_download_progress_newer">%1$s لە %2$s</string>
     <string name="list_download_progress_eta_newer">%1$s لە %2$s (%3$s ماوە)</string>
     <string name="list_verifying_update">پشکنینی نوێکاری</string>
@@ -125,13 +113,15 @@
     <string name="new_updates_channel_title">نوێکارییە نوێیەکان</string>
     <string name="ongoing_channel_title">داگرتنە بەردەوامەکان</string>
     <string name="update_failed_channel_title">نوێکردنەوە سەرکەوتوو نەبوو</string>
-    <string name="local_update_import">دامەزراندنی نوێکاریی ناوخۆیی</string>
-    <string name="local_update_import_summary">پەڕگەی نوێکاری هەڵبژێرە بۆ دامەزراندن</string>
-    <string name="local_update_import_progress">هێنانی نوێکاریی ناوخۆیی\u2026</string>
-    <string name="local_update_import_success_title">نوێکاری هاوردە کرا</string>
-    <string name="local_update_import_success_message">بەرواری دروستکردن: <xliff:g id="build_date" example="Apr 27">%1$s</xliff:g>
-
-دەست لە نوێکارییە هاوردەکراوەکە بدە بۆ بینینی کردارە بەردەستەکان.</string>
-    <string name="local_update_import_failure">هێنانی نوێکاریی ناوخۆیی سەرکەوتوو نەبوو</string>
-    <string name="local_update_name">نوێکاریی ناوخۆیی</string>
+    <string name="info_dialog_title">ئایا دەزانیت؟</string>
+    <string name="info_dialog_message">نوێکارییەکانی DerpFest پاکێجی تەواوی دامەزراندنن. ئەمە واتە دەتوانیت هەمیشە تەنها دواین نوێکاری دابمەزرێنیت، تەنانەت ئەگەر هەندێک نوێکاری پێشووت تێپەڕاندبێت!</string>
+    <string name="info_dialog_ok">سوپاس بۆ زانیارییەکە!</string>
+    <string name="local_update_import">نوێکاری ناوخۆیی</string>
+    <string name="local_update_import_progress">هێنانی نوێکاری ناوخۆیی\u2026</string>
+    <string name="local_update_import_success">%1$s هێنرایە ناوەوە. دەتەوێت دایبمەزرێنیت؟</string>
+    <string name="local_update_import_failure">هێنانی نوێکاری ناوخۆیی سەرکەوتوو نەبوو</string>
+    <string name="local_update_import_install">دامەزراندن</string>
+    <string name="local_update_name">نوێکاری ناوخۆیی</string>
+    <string name="welcome_title">بەخێربێیت</string>
+    <string name="welcome_message">تکایە ئاگاداربە کاتێک چەند نوێکارییەک بەردەستن، پێویست ناکات یەک بە یەک نوێکاری بکەیت؛ هەمیشە دەتوانیت نوێترین وەشان ڕاستەوخۆ دابمەزرێنیت و پاشان بە سەلامەتی نوێکارییە کۆنەکان بسڕیتەوە بۆ چۆڵکردنی شوێنی بیرگە.</string>
 </resources>

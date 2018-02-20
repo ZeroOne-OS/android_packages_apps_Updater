@@ -65,30 +65,18 @@
     <string name="menu_ab_perf_mode_summary">Επιτάχυνση ενημερώσεων εις βάρος των επιδόσεων της συσκευής</string>
     <string name="menu_ab_perf_mode_summary_charging">Ενεργοποιείται αυτόματα κατά τη φόρτιση με τροφοδοσία AC</string>
     <string name="menu_update_recovery">Ενημέρωση recovery</string>
-    <string name="menu_update_recovery_summary">Ενημέρωση του recovery partition μαζί με το λειτουργικό σύστημα</string>
+    <string name="toast_forced_update_recovery">Είναι αδύνατο να απενεργοποιήσετε τις ενημερώσεις DerpFest Recovery σε αυτή τη συσκευή.</string>
     <string name="snack_updates_found">Βρέθηκαν νέες ενημερώσεις</string>
     <string name="snack_no_updates_found">Δεν βρέθηκαν νέες ενημερώσεις</string>
     <string name="snack_download_failed">Η λήψη απέτυχε. Παρακαλούμε ελέγξτε την σύνδεση σας στο διαδίκτυο και προσπαθήστε αργότερα.</string>
     <string name="snack_download_verification_failed">Αποτυχία επαλήθευσης της ενημέρωσης.</string>
     <string name="snack_download_verified">Η λήψη ολοκληρώθηκε.</string>
     <string name="snack_update_not_installable">Αυτή η ενημέρωση δεν μπορεί να εγκατασταθεί πάνω από την τρέχουσα έκδοση.</string>
-    <string name="header_android_version">Android <xliff:g id="version" example="16">%1$s</xliff:g></string>
-    <string name="build_date">Ημερομηνία έκδοσης</string>
-    <string name="security_update">Ενημέρωση ασφάλειας</string>
-    <string name="show_changelog">Πρόσφατες αλλαγές</string>
-    <string name="report_issues">Αναφορά προβλημάτων</string>
-    <string name="header_review_updates">Επισκόπηση ενημερώσεων και πρόσφατων αλλαγών στο</string>
-    <string name="found_bug">Βρήκατε πρόβλημα; Αναφέρετέ το με τον βοηθό αναφοράς σφαλμάτων:</string>
-    <string name="updates_zero_state_title">Δεν υπάρχουν διαθέσιμες ενημερώσεις</string>
-    <string name="updates_zero_state_description">Νέες εκδόσεις για αυτήν τη συσκευή θα εμφανιστούν εδώ όταν είναι διαθέσιμες.</string>
-    <string name="list_build_version">LineageOS <xliff:g id="version" example="14.1">%1$s</xliff:g></string>
-    <string name="list_build_version_date">LineageOS <xliff:g id="version" example="14.1">%1$s</xliff:g> - <xliff:g id="date" example="July 11, 2017">%2$s</xliff:g></string>
-    <string name="list_update_size">Μέγεθος ενημέρωσης: <xliff:g id="size" example="1.34 GB">%1$s</xliff:g></string>
-    <string name="list_security_update">Ενημέρωση ασφάλειας: <xliff:g id="date" example="Jan 2026">%1$s</xliff:g></string>
-    <string name="list_major_android_upgrade">Σημαντική αναβάθμιση Android</string>
-    <string name="list_full_install">Πλήρης εγκατάσταση: Ασφαλές για εγκατάσταση πάνω από οποιαδήποτε προηγούμενη έκδοση</string>
-    <string name="list_major_upgrade_recovery_install">Οι μεγάλες αναβαθμίσεις του <xliff:g id="brand_name" example="LineageOS">%1$s</xliff:g> πρέπει να εγκατασταθούν χειροκίνητα. Ανατρέξτε στον οδηγό της συσκευής σας για να συνεχίσετε.</string>
-    <string name="list_downgrade_blocked">Αυτή η έκδοση είναι παλαιότερη από το τρέχον σύστημα και δεν μπορεί να εγκατασταθεί.</string>
+    <string name="header_title_text">DerpFest\n%1$s</string>
+    <string name="header_android_version">Android <xliff:g id="version" example="7.1.2">%1$s</xliff:g></string>
+    <string name="header_last_updates_check">Τελευταίος έλεγχος: <xliff:g id="date" example="1 January 1970">%1$s</xliff:g> (<xliff:g id="time" example="01:23">%2$s</xliff:g>)</string>
+    <string name="list_build_version">DerpFest <xliff:g id="version" example="14.1">%1$s</xliff:g></string>
+    <string name="list_build_version_date">DerpFest <xliff:g id="version" example="14.1">%1$s</xliff:g> - <xliff:g id="date" example="July 11, 2017">%2$s</xliff:g></string>
     <string name="list_download_progress_newer"><xliff:g id="filesize_without_unit" example="12.2">%1$s</xliff:g> από <xliff:g id="filesize_without_unit" example="310 MB">%2$s</xliff:g></string>
     <string name="list_download_progress_eta_newer"><xliff:g id="filesize_without_unit" example="12.2">%1$s</xliff:g> από <xliff:g id="filesize_without_unit" example="310 MB">%2$s</xliff:g> (<xliff:g id="eta" example="3 minutes left">%3$s</xliff:g>)</string>
     <string name="list_verifying_update">Επαλήθευση ενημέρωσης</string>
@@ -126,8 +114,10 @@
     <string name="new_updates_channel_title">Νέες ενημερώσεις</string>
     <string name="ongoing_channel_title">Λήψεις σε εξέλιξη</string>
     <string name="update_failed_channel_title">Η ενημέρωση απέτυχε</string>
-    <string name="local_update_import">Εγκατάσταση τοπικής ενημέρωσης</string>
-    <string name="local_update_import_summary">Επιλέξτε αρχείο ενημέρωσης για εγκατάσταση</string>
+    <string name="info_dialog_title">Το γνωρίζατε;</string>
+    <string name="info_dialog_message">Οι ενημερώσεις DerpFest είναι πλήρη πακέτα εγκατάστασης. Αυτό σημαίνει ότι μπορείτε πάντα να εγκαταστήσετε μόνο την πιο πρόσφατη ενημέρωση, ακόμα κι αν παραλείψατε κάποια ενδιάμεσα!</string>
+    <string name="info_dialog_ok">Ευχαριστώ για τις πληροφορίες!</string>
+    <string name="local_update_import">Τοπική ενημέρωση</string>
     <string name="local_update_import_progress">Εισαγωγή τοπικής ενημέρωσης\u2026</string>
     <string name="local_update_import_success_title">Η ενημέρωση εισήχθη</string>
     <string name="local_update_import_success_message">Ημερομηνία έκδοσης: <xliff:g id="build_date" example="Apr 27">%1$s</xliff:g>\n\nΠατήστε την εισηγμένη ενημέρωση για να δείτε τις διαθέσιμες ενέργειες.</string>
