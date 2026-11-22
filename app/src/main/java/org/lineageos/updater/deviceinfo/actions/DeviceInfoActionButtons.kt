@@ -1,11 +1,16 @@
 /*
  * SPDX-FileCopyrightText: The LineageOS Project
+ * SPDX-FileCopyrightText: DerpFest AOSP
  * SPDX-License-Identifier: Apache-2.0
  */
 
 package org.lineageos.updater.deviceinfo.actions
 
+import android.content.ActivityNotFoundException
+import android.content.ComponentName
+import android.content.Context
 import android.content.Intent
+import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -28,7 +33,6 @@ import com.android.settingslib.spa.framework.theme.SettingsShape.CornerExtraSmal
 import com.android.settingslib.spa.framework.theme.SettingsSpace.small1
 import com.android.settingslib.spa.framework.theme.SettingsTheme
 import org.lineageos.updater.R
-import org.lineageos.updater.deviceinfo.DeviceInfoUtils
 
 @Composable
 fun DeviceInfoActionButtons(modifier: Modifier = Modifier) {
@@ -51,11 +55,7 @@ fun DeviceInfoActionButtons(modifier: Modifier = Modifier) {
             contentColor = MaterialTheme.colorScheme.onSurface,
         )
         TextButton(
-            onClick = {
-                val url = context.getString(R.string.menu_changelog_url, DeviceInfoUtils.device)
-                val intent = Intent(Intent.ACTION_VIEW, url.toUri())
-                context.startActivity(intent)
-            },
+            onClick = { openChangelog(context) },
             colors = buttonColors,
         ) {
             Text(text = stringResource(R.string.show_changelog))
@@ -69,6 +69,29 @@ fun DeviceInfoActionButtons(modifier: Modifier = Modifier) {
             colors = buttonColors,
         ) {
             Text(text = stringResource(R.string.report_issues))
+        }
+    }
+}
+
+private const val TAG = "Updater"
+private const val CHANGELOG_ACTIVITY = "org.derpfest.changelog.MainActivity"
+
+/** Product package first. The suffix is the sideloaded debug build. */
+private val CHANGELOG_PACKAGES = arrayOf(
+    "org.derpfest.changelog",
+    "org.derpfest.changelog.dev",
+)
+
+private fun openChangelog(context: Context) {
+    // Do not look the activity up first. Updater cannot see other packages, so that
+    // check always fails and the tap returns without starting anything.
+    for (packageName in CHANGELOG_PACKAGES) {
+        val intent = Intent().setComponent(ComponentName(packageName, CHANGELOG_ACTIVITY))
+        try {
+            context.startActivity(intent)
+            return
+        } catch (_: ActivityNotFoundException) {
+            Log.w(TAG, "Changelog is not installed in $packageName")
         }
     }
 }
