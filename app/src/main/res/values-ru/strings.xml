@@ -123,4 +123,6 @@
     <string name="local_update_import_success_message">Дата сборки: <xliff:g id="build_date" example="Apr 27">%1$s</xliff:g>\n\tНажмите на импортированное обновление, чтобы просмотреть доступные действия.</string>
     <string name="local_update_import_failure">Не удалось импортировать локальное обновление</string>
     <string name="local_update_name">Локальное обновление</string>
+    <string name="updater_build_unofficial">Неофициальная</string>
+    <string name="updater_maintainer_by">от <xliff:g id="maintainer" example="NurKeinNeid">%1$s</xliff:g></string>
 </resources>

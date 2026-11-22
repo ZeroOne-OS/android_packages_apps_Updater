@@ -123,4 +123,6 @@
     <string name="local_update_import_success_message">Date de compilation : <xliff:g id="build_date" example="Apr 27">%1$s</xliff:g>\n\nAppuyez sur la mise à jour importée pour voir les actions disponibles.</string>
     <string name="local_update_import_failure">Impossible d\'importer la mise à jour locale</string>
     <string name="local_update_name">Mise à jour locale</string>
+    <string name="updater_build_unofficial">Non officiel</string>
+    <string name="updater_maintainer_by">par <xliff:g id="maintainer" example="NurKeinNeid">%1$s</xliff:g></string>
 </resources>

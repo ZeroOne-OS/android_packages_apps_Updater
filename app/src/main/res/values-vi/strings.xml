@@ -122,4 +122,6 @@
     <string name="local_update_import_success_message">Ngày dựng: <xliff:g id="build_date" example="Apr 27">%1$s</xliff:g>\n\nNhấn vào bản cập nhật đã nhập để xem các hành động có sẵn.</string>
     <string name="local_update_import_failure">Không nhập được bản cập nhật cục bộ</string>
     <string name="local_update_name">Cập nhật cục bộ</string>
+    <string name="updater_build_unofficial">Không chính thức</string>
+    <string name="updater_maintainer_by">bởi <xliff:g id="maintainer" example="NurKeinNeid">%1$s</xliff:g></string>
 </resources>

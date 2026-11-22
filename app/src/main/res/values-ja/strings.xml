@@ -122,4 +122,6 @@
     <string name="local_update_import_success_message">ビルド日: <xliff:g id="build_date" example="Apr 27">%1$s</xliff:g>\n\nインポートされたアップデートをタップすると、利用可能なアクションを表示します。</string>
     <string name="local_update_import_failure">ローカルアップデートのインポートに失敗しました</string>
     <string name="local_update_name">ローカルアップデート</string>
+    <string name="local_update_import">ローカルアップデート</string>
+    <string name="updater_build_unofficial">非公式</string>
 </resources>

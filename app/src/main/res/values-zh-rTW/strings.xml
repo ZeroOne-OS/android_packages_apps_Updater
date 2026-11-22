@@ -166,4 +166,5 @@
     <string name="local_update_import_failure">匯入本機更新檔案失敗</string>
     <string name="local_update_import_install">安裝</string>
     <string name="local_update_name">本機更新</string>
+    <string name="updater_link_telegram">電報</string>
 </resources>

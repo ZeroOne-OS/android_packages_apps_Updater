@@ -122,4 +122,6 @@
     <string name="local_update_import_success_message">Fecha de compilación: <xliff:g id="build_date" example="Apr 27">%1$s</xliff:g>\n\nPulsa sobre la actualización importada para ver las acciones disponibles.</string>
     <string name="local_update_import_failure">Error al importar actualización local</string>
     <string name="local_update_name">Actualización local</string>
+    <string name="updater_build_unofficial">No oficial</string>
+    <string name="updater_maintainer_by">por <xliff:g id="maintainer" example="NurKeinNeid">%1$s</xliff:g></string>
 </resources>

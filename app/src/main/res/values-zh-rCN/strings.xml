@@ -122,4 +122,7 @@
     <string name="local_update_import_success_message">构建日期：<xliff:g id="build_date" example="Apr 27">%1$s</xliff:g>\n\n点击已导入的更新以查看可用操作。</string>
     <string name="local_update_import_failure">导入本地更新失败</string>
     <string name="local_update_name">本地更新</string>
+    <string name="updater_link_telegram">电报</string>
+    <string name="updater_build_unofficial">非官方版本</string>
+    <string name="updater_maintainer_by">由 <xliff:g id="maintainer" example="NurKeinNeid">%1$s</xliff:g>维护</string>
 </resources>

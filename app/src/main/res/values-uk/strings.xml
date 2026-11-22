@@ -53,4 +53,16 @@
     <string name="blocked_update_dialog_message">Це оновлення не можна інсталювати за допомогою штатного оновлювача.  Будь ласка, прочитайте <xliff:g id="info_url">%1$s</xliff:g> для отримання додаткової інформації.</string>
     <string name="new_updates_channel_title">Нові оновлення</string>
     <string name="ongoing_channel_title">Поточні завантаження</string>
+    <string name="display_name">Оновлення</string>
+    <string name="installing_update">Пакунок оновлення встановлюється</string>
+    <string name="installing_update_finished">Оновлення встановлено</string>
+    <string name="menu_preferences">Параметри</string>
+    <string name="menu_auto_updates_check">Автоматична перевірка оновлень</string>
+    <string name="menu_auto_delete_updates">Видалити файли оновлення після інсталяції</string>
+    <string name="header_android_version">Android <xliff:g id="version" example="7.1.2">%1$s</xliff:g></string>
+    <string name="header_last_updates_check">Остання перевірка: <xliff:g id="date" example="1 January 1970">%1$s</xliff:g> (<xliff:g id="time" example="01:23">%2$s</xliff:g>)</string>
+    <string name="cancel_installation_dialog_message">Скасувати встановлення?</string>
+    <string name="updater_link_telegram">Телеграм</string>
+    <string name="updater_build_unofficial">Неофіційний</string>
+    <string name="updater_maintainer_by">через <xliff:g id="maintainer" example="NurKeinNeid">%1$s</xliff:g></string>
 </resources>

@@ -68,7 +68,16 @@
     <string name="new_updates_channel_title">تحديثات جديدة</string>
     <string name="ongoing_channel_title">التنزيلات الحالية</string>
     <string name="update_failed_channel_title">فشل التحديث</string>
-    <string name="info_dialog_title">هل كنت تعلم؟  </string>
-    <string name="info_dialog_message">تحديثات DerpFest هي حزم تثبيت كاملة. وهذا يعني أنه يمكنك دائماً تثبيت أحدث إصدار فقط، حتى إذا كنت قد تخطيت بعض الإصدارات السابقة!</string>
-    <string name="info_dialog_ok">شكرًا على المعلومة!</string>
+    <string name="display_name">المُحدث</string>
+    <string name="installing_update">جارٍ تثبيت حزمة التحديث</string>
+    <string name="installing_update_finished">تم تثبيت التحديث</string>
+    <string name="menu_preferences">التفضيلات</string>
+    <string name="menu_auto_updates_check">التحقق من التحديثات التلقائية</string>
+    <string name="menu_auto_delete_updates">حذف التحديثات بعد التثبيت</string>
+    <string name="header_android_version">أندرويد <xliff:g id="version" example="7.1.2">%1$s</xliff:g></string>
+    <string name="header_last_updates_check">آخر تحقق: <xliff:g id="date" example="1 January 1970">%1$s</xliff:g> (<xliff:g id="time" example="01:23">%2$s</xliff:g>)</string>
+    <string name="cancel_installation_dialog_message">إلغاء التثبيت؟</string>
+    <string name="updater_link_telegram">تلغرام</string>
+    <string name="updater_build_unofficial">غير رسمي</string>
+    <string name="updater_maintainer_by">بواسطة <xliff:g id="maintainer" example="NurKeinNeid">%1$s</xliff:g></string>
 </resources>

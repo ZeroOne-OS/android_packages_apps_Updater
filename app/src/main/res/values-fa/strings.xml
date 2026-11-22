@@ -123,4 +123,7 @@
     <string name="local_update_import_success_message">تاریخ ساخت: <xliff:g id="build_date" example="Apr 27">%1$s</xliff:g>\n\nبرای مشاهده اقدامات موجود، روی به‌روزرسانی وارد شده ضربه بزنید.</string>
     <string name="local_update_import_failure">به‌روزرسانی داخلی با شکست مواجه شد</string>
     <string name="local_update_name">به‌روزرسانی داخلی</string>
+    <string name="updater_link_telegram">تلگرام</string>
+    <string name="updater_build_unofficial">غیر رسمی</string>
+    <string name="updater_maintainer_by">توسط <xliff:g id="maintainer" example="NurKeinNeid">%1$s</xliff:g></string>
 </resources>

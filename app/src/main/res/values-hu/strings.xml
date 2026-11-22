@@ -123,4 +123,6 @@ illetve, ha éppen tölt, akkor még <xliff:g id="percent_charging">%2$d</xliff:
     <string name="local_update_import_success_message">Kiadás dátuma: <xliff:g id="build_date" example="Apr 27">%1$s</xliff:g>\n\nKoppintson az importált frissítésre az elérhető műveletek megtekintéséhez.</string>
     <string name="local_update_import_failure">Nem sikerült importálni a helyi frissítést</string>
     <string name="local_update_name">Helyi frissítés</string>
+    <string name="updater_build_unofficial">Nem hivatalos</string>
+    <string name="updater_maintainer_by"><xliff:g id="maintainer" example="NurKeinNeid">%1$s</xliff:g> által</string>
 </resources>

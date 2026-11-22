@@ -81,4 +81,16 @@
     <string name="local_update_import_progress">Lokales Update wird importiert\u2026</string>
     <string name="local_update_import_failure">Fehler beim Importieren des lokalen Updates</string>
     <string name="local_update_name">Lokales Update</string>
+    <string name="display_name">Updater</string>
+    <string name="installing_update">Update-Paket wird installiert</string>
+    <string name="installing_update_finished">Update installiert</string>
+    <string name="menu_preferences">Einstellungen</string>
+    <string name="menu_auto_updates_check">Automatisch nach Updates suchen</string>
+    <string name="menu_auto_delete_updates">Updates nach Installation löschen</string>
+    <string name="header_android_version">Android <xliff:g id="version" example="7.1.2">%1$s</xliff:g></string>
+    <string name="header_last_updates_check">Zuletzt geprüft: <xliff:g id="date" example="1 January 1970">%1$s</xliff:g> (<xliff:g id="time" example="01:23">%2$s</xliff:g>)</string>
+    <string name="cancel_installation_dialog_message">Installation abbrechen?</string>
+    <string name="local_update_import">Lokales Update</string>
+    <string name="updater_build_unofficial">Inoffiziell</string>
+    <string name="updater_maintainer_by">von <xliff:g id="maintainer" example="NurKeinNeid">%1$s</xliff:g></string>
 </resources>

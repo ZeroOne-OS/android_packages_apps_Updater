@@ -82,4 +82,16 @@
     <string name="local_update_import_progress">로컬 업데이트 가져오는 중\u2026</string>
     <string name="local_update_import_failure">로컬 업데이트를 가져오지 못했습니다.</string>
     <string name="local_update_name">로컬 업데이트</string>
+    <string name="display_name">업데이터</string>
+    <string name="installing_update">업데이트 패키지 설치 중</string>
+    <string name="installing_update_finished">업데이트 설치됨</string>
+    <string name="menu_preferences">설정</string>
+    <string name="menu_auto_updates_check">업데이트 자동 확인</string>
+    <string name="menu_auto_delete_updates">설치한 뒤 업데이트 파일 삭제</string>
+    <string name="header_android_version">Android <xliff:g id="version" example="7.1.2">%1$s</xliff:g></string>
+    <string name="header_last_updates_check">마지막 확인: <xliff:g id="date" example="1 January 1970">%1$s</xliff:g> (<xliff:g id="time" example="01:23">%2$s</xliff:g>)</string>
+    <string name="cancel_installation_dialog_message">설치를 취소하시겠습니까?</string>
+    <string name="local_update_import">로컬 업데이트</string>
+    <string name="updater_link_telegram">텔레그램</string>
+    <string name="updater_build_unofficial">비공식</string>
 </resources>

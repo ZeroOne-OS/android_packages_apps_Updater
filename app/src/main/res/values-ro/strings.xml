@@ -122,4 +122,6 @@
     <string name="local_update_import_success_message">Data compilării: <xliff:g id="build_date" example="Apr 27">%1$s</xliff:g>\n\nAtinge actualizarea importată pentru a vedea acţiunile disponibile.</string>
     <string name="local_update_import_failure">Eroare la importarea actualizării locale</string>
     <string name="local_update_name">Actualizare locală</string>
+    <string name="updater_build_unofficial">Neoficial</string>
+    <string name="updater_maintainer_by">de <xliff:g id="maintainer" example="NurKeinNeid">%1$s</xliff:g></string>
 </resources>
