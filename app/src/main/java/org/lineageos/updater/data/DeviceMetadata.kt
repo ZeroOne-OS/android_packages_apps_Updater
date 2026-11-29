@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: DerpFest AOSP
+ * SPDX-FileCopyrightText: ZeroOne OS
  * SPDX-License-Identifier: Apache-2.0
  */
 
@@ -11,6 +11,6 @@ data class DeviceMetadata(
     val telegram: String? = DEFAULT_TELEGRAM,
 ) {
     companion object {
-        const val DEFAULT_TELEGRAM = "https://t.me/DerpFestAOSP"
+        const val DEFAULT_TELEGRAM = "https://t.me/onlydev_group"
     }
 }

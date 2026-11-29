@@ -41,7 +41,8 @@ object DeviceInfoUtils : SettingsLibDeviceInfoUtils() {
     )
 
     @JvmStatic
-    val productName: String = SystemProperties.get(PROP_PRODUCT_NAME, "")
+    val productName: String =
+        Build.MODEL?.takeIf { it.isNotBlank() } ?: SystemProperties.get(PROP_PRODUCT_NAME, "")
 
     @JvmStatic
     val isABDevice: Boolean = SystemProperties.getBoolean(PROP_AB_DEVICE, false)

@@ -16,9 +16,11 @@
     <!-- Sheen gradient color -->
     <color name="brand_sheen">#EADDFF</color>
 
-    <!-- Header ripple gradient -->
-    <color name="brand_accent_gradient_start">@android:color/system_accent3_600</color>
-    <color name="brand_accent_gradient_end">@android:color/system_accent1_600</color>
+    <!-- Header ambient accents -->
+    <color name="brand_accent_gradient_start">@android:color/system_accent1_400</color>
+    <color name="brand_accent_gradient_end">@android:color/system_accent3_400</color>
+    <color name="zeroone_cyan">#00D4FF</color>
+    <color name="zeroone_violet">#7C5CFF</color>
 
     <!-- URL template for opening the device-specific downloads page from the update menu. -->
     <string name="menu_downloads_url" translatable="false">https://github.com/ZeroOne-Android</string>
