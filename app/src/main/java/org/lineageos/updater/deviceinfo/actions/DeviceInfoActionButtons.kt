@@ -116,12 +116,12 @@ fun DeviceInfoActionButtons(modifier: Modifier = Modifier) {
 }
 
 private const val TAG = "Updater"
-private const val CHANGELOG_ACTIVITY = "org.derpfest.changelog.MainActivity"
+private const val CHANGELOG_ACTIVITY = "org.zeroone.changelog.MainActivity"
 
 /** Product package first. The suffix is the sideloaded debug build. */
 private val CHANGELOG_PACKAGES = arrayOf(
-    "org.derpfest.changelog",
-    "org.derpfest.changelog.dev",
+    "org.zeroone.changelog",
+    "org.zeroone.changelog.dev",
 )
 
 private fun openChangelog(context: Context) {
