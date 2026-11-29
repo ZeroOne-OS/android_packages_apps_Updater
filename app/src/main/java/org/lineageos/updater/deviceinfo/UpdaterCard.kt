@@ -1,10 +1,12 @@
 /*
  * SPDX-FileCopyrightText: The LineageOS Project
+ * SPDX-FileCopyrightText: ZeroOne OS
  * SPDX-License-Identifier: Apache-2.0
  */
 
 package org.lineageos.updater.deviceinfo
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -14,9 +16,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -33,7 +37,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import com.android.settingslib.spa.debug.UiModePreviews
@@ -43,14 +47,9 @@ import com.android.settingslib.spa.framework.theme.SettingsSpace
 import com.android.settingslib.spa.framework.theme.SettingsTheme
 import org.lineageos.updater.R
 
-// Brand guide: "Mark height based on text x-height". Approximate Roboto x-height from font size.
-private const val MARK_X_HEIGHT_RATIO = 0.55f
-
-// Brand guide: "Do not warp, transform". Derive width from height to keep logo proportions.
-private const val MARK_WIDTH_MULTIPLIER = 506.27f / 81.72f
-
-// Standalone header mark: nudge above the text-x-height baseline used with version text.
-private const val MARK_SIZE_MULTIPLIER = 1.12f
+private const val MARK_X_HEIGHT_RATIO = 0.56f
+private const val MARK_WIDTH_MULTIPLIER = 440f / 82f
+private const val MARK_SIZE_MULTIPLIER = 1.10f
 
 @Composable
 fun UpdaterCard(
@@ -72,9 +71,6 @@ fun UpdaterCard(
     val displayLarge = MaterialTheme.typography.displayLarge
 
     val versionStyle = remember(displayLarge) {
-        /*
-         * Brand guide: "Roboto Light version text, spaced in 8%".
-         */
         displayLarge.copy(
             fontFamily = FontFamily.SansSerif,
             fontWeight = FontWeight.Light,
@@ -92,6 +88,11 @@ fun UpdaterCard(
     } else {
         stringResource(R.string.updater_build_unofficial)
     }
+    val versionBadge = if (buildVersion.isNotBlank()) {
+        "${stringResource(R.string.header_build_version, buildVersion)}  •  $bylineText"
+    } else {
+        bylineText
+    }
 
     Card(
         modifier = modifier.fillMaxWidth(),
@@ -107,12 +108,16 @@ fun UpdaterCard(
             accentEnd = accentEnd,
             modifier = Modifier.fillMaxWidth(),
         ) {
-            Column(modifier = Modifier.fillMaxWidth()) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 20.dp, vertical = 24.dp),
+            ) {
+                // ZeroOne Hero Brand Mark + Frosted Status Pill
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(SettingsDimension.paddingLarge)
-                        .padding(top = SettingsSpace.medium3)
+                        .padding(top = 8.dp)
                         .semantics(mergeDescendants = true) {},
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
@@ -121,52 +126,54 @@ fun UpdaterCard(
                         contentDescription = stringResource(R.string.brand_name),
                         modifier = Modifier.width(markWidth),
                         contentScale = ContentScale.FillWidth,
-                        // Match onSurface so the mark reads on surfaceContainerHighest.
                         colorFilter = ColorFilter.tint(contentColor),
                     )
 
-                    Spacer(modifier = Modifier.height(SettingsSpace.medium3))
+                    Spacer(modifier = Modifier.height(16.dp))
 
-                    Text(
-                        text = bylineText,
-                        style = MaterialTheme.typography.titleMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        textAlign = TextAlign.Center,
-                    )
-                }
-
-                Spacer(modifier = Modifier.height(SettingsSpace.medium5))
-
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(
-                            horizontal = SettingsDimension.paddingLarge,
-                            vertical = SettingsDimension.paddingLarge,
+                    Surface(
+                        shape = RoundedCornerShape(50),
+                        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.34f),
+                        border = BorderStroke(
+                            1.dp,
+                            MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.45f),
                         ),
-                    verticalArrangement = Arrangement.spacedBy(SettingsDimension.paddingLarge),
-                ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement =
-                            Arrangement.spacedBy(SettingsDimension.paddingLarge),
                     ) {
-                        InfoColumn(
-                            label = stringResource(R.string.header_android_version, androidVersion),
-                            value = device.orEmpty(),
-                            modifier = Modifier.weight(1f),
-                        )
-                        InfoColumn(
-                            label = stringResource(R.string.build_date),
-                            value = buildDate,
-                            modifier = Modifier.weight(1f),
-                        )
-                        InfoColumn(
-                            label = stringResource(R.string.security_update),
-                            value = securityPatch,
-                            modifier = Modifier.weight(1f),
+                        Text(
+                            text = versionBadge,
+                            style = MaterialTheme.typography.labelLarge.copy(
+                                fontWeight = FontWeight.Medium,
+                            ),
+                            color = contentColor,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp),
                         )
                     }
+                }
+
+                Spacer(modifier = Modifier.height(24.dp))
+
+                // 3-Column ZeroOne Bento Glass Telemetry Strip
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    BentoTelemetryTile(
+                        label = stringResource(R.string.header_android_version, androidVersion),
+                        value = device.orEmpty().ifBlank { "Android $androidVersion" },
+                        modifier = Modifier.weight(1f),
+                    )
+                    BentoTelemetryTile(
+                        label = stringResource(R.string.build_date),
+                        value = buildDate,
+                        modifier = Modifier.weight(1f),
+                    )
+                    BentoTelemetryTile(
+                        label = stringResource(R.string.security_update),
+                        value = securityPatch,
+                        modifier = Modifier.weight(1f),
+                    )
                 }
             }
         }
@@ -174,25 +181,41 @@ fun UpdaterCard(
 }
 
 @Composable
-private fun InfoColumn(
+private fun BentoTelemetryTile(
     label: String,
     value: String,
     modifier: Modifier = Modifier,
 ) {
-    Column(
+    Surface(
         modifier = modifier,
-        verticalArrangement = Arrangement.spacedBy(SettingsSpace.extraSmall2),
+        shape = RoundedCornerShape(18.dp),
+        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.36f),
+        border = BorderStroke(
+            1.dp,
+            MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f),
+        ),
     ) {
-        Text(
-            text = label,
-            style = MaterialTheme.typography.titleSmall.copy(
-                fontWeight = FontWeight.Normal,
-            ),
-        )
-        Text(
-            text = value,
-            style = MaterialTheme.typography.bodyLarge,
-        )
+        Column(
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+            verticalArrangement = Arrangement.spacedBy(SettingsSpace.extraSmall2),
+        ) {
+            Text(
+                text = label,
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Text(
+                text = value,
+                style = MaterialTheme.typography.titleSmall.copy(
+                    fontWeight = FontWeight.SemiBold,
+                ),
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
     }
 }
 
@@ -201,13 +224,13 @@ private fun InfoColumn(
 private fun UpdaterCardPreview() {
     SettingsTheme {
         UpdaterCard(
-            buildVersion = "16.2",
-            androidVersion = "16",
-            buildDate = "Feb 20",
-            securityPatch = "Feb 2026",
+            buildVersion = "17",
+            androidVersion = "17",
+            buildDate = "Nov 29",
+            securityPatch = "Nov 2026",
             modifier = Modifier.padding(SettingsDimension.itemPadding),
-            maintainer = "Alexander Brunswig (@NurKeinNeid)",
-            device = "Google Pixel 9 Pro XL",
+            maintainer = "fakhrads",
+            device = "POCO F7",
         )
     }
 }

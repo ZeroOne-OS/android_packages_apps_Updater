@@ -16,7 +16,7 @@
 
     <!-- Directory where the downloads will be exported to.
          The path is relative to the root of the external storage.-->
-    <string name="export_path" translatable="false">DerpFest updates/</string>
+    <string name="export_path" translatable="false">ZeroOne updates/</string>
 
     <!--
         Optional placeholders replaced at runtime:
@@ -110,15 +110,15 @@
     <string name="header_android_version">Android <xliff:g id="version" example="16">%1$s</xliff:g></string>
 
     <!-- Banner -->
-    <string name="brand_name" translatable="false">DerpFest</string>
-    <string name="header_build_version" translatable="false">DerpFest <xliff:g id="version" example="16.2">%1$s</xliff:g></string>
+    <string name="brand_name" translatable="false">ZeroOne</string>
+    <string name="header_build_version" translatable="false">ZeroOne <xliff:g id="version" example="17">%1$s</xliff:g></string>
     <string name="build_date">Build date</string>
     <string name="security_update">Security update</string>
     <string name="show_changelog">Recent changes</string>
     <string name="report_issues">Report issues</string>
-    <string name="report_issue_url" translatable="false">https://github.com/DerpFest-AOSP/issues/issues</string>
+    <string name="report_issue_url" translatable="false">https://github.com/ZeroOne-Android</string>
     <string name="header_review_updates">Review updates and recent changes on</string>
-    <string name="header_download_url" translatable="false">https://derpfest.org/devices</string>
+    <string name="header_download_url" translatable="false">https://github.com/ZeroOne-Android</string>
     <string name="updater_link_telegram">Telegram</string>
     <string name="updater_link_downloads">Downloads</string>
     <string name="updater_build_unofficial">Unofficial build</string>
@@ -128,8 +128,8 @@
     <string name="updates_zero_state_title">No updates available</string>
     <string name="updates_zero_state_description">New builds for this device will appear here when available.</string>
 
-    <string name="list_build_version">DerpFest <xliff:g id="version" example="v16.0">%1$s</xliff:g></string>
-    <string name="list_build_version_date">DerpFest <xliff:g id="version" example="v16.0">%1$s</xliff:g> - <xliff:g id="date" example="July 11, 2017">%2$s</xliff:g></string>
+    <string name="list_build_version">ZeroOne <xliff:g id="version" example="v17">%1$s</xliff:g></string>
+    <string name="list_build_version_date">ZeroOne <xliff:g id="version" example="v17">%1$s</xliff:g> - <xliff:g id="date" example="Nov 29, 2026">%2$s</xliff:g></string>
     <string name="list_update_size">Update size: <xliff:g id="size" example="1.34 GB">%1$s</xliff:g></string>
     <string name="list_security_update">Security update: <xliff:g id="date" example="Jan 2026">%1$s</xliff:g></string>
     <string name="list_major_android_upgrade">Major Android upgrade</string>

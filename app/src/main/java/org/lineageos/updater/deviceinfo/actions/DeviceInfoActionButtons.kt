@@ -1,6 +1,7 @@
 /*
  * SPDX-FileCopyrightText: The LineageOS Project
  * SPDX-FileCopyrightText: DerpFest AOSP
+ * SPDX-FileCopyrightText: ZeroOne OS
  * SPDX-License-Identifier: Apache-2.0
  */
 
@@ -13,24 +14,34 @@ import android.content.Intent
 import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.BugReport
+import androidx.compose.material.icons.rounded.History
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import com.android.settingslib.spa.debug.UiModePreviews
 import com.android.settingslib.spa.framework.theme.SettingsDimension
 import com.android.settingslib.spa.framework.theme.SettingsShape.CornerExtraLarge1
 import com.android.settingslib.spa.framework.theme.SettingsShape.CornerExtraSmall2
-import com.android.settingslib.spa.framework.theme.SettingsSpace.small1
 import com.android.settingslib.spa.framework.theme.SettingsTheme
 import org.lineageos.updater.R
 
@@ -47,28 +58,59 @@ fun DeviceInfoActionButtons(modifier: Modifier = Modifier) {
                     topEnd = CornerExtraSmall2.topEnd,
                 )
             )
-            .background(MaterialTheme.colorScheme.surfaceBright)
-            .padding(SettingsDimension.itemPaddingAround),
-        horizontalArrangement = Arrangement.spacedBy(small1),
+            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+            .padding(horizontal = 12.dp, vertical = 10.dp),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        val buttonColors = ButtonDefaults.textButtonColors(
-            contentColor = MaterialTheme.colorScheme.onSurface,
+        val pillShape = RoundedCornerShape(18.dp)
+        val pillPadding = PaddingValues(horizontal = 14.dp, vertical = 10.dp)
+        val buttonColors = ButtonDefaults.filledTonalButtonColors(
+            containerColor = MaterialTheme.colorScheme.secondaryContainer,
+            contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
         )
-        TextButton(
+
+        FilledTonalButton(
             onClick = { openChangelog(context) },
+            modifier = Modifier.weight(1f),
+            shape = pillShape,
+            contentPadding = pillPadding,
             colors = buttonColors,
         ) {
-            Text(text = stringResource(R.string.show_changelog))
+            Icon(
+                imageVector = Icons.Rounded.History,
+                contentDescription = null,
+                modifier = Modifier.size(18.dp),
+            )
+            Spacer(modifier = Modifier.width(8.dp))
+            Text(
+                text = stringResource(R.string.show_changelog),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
         }
-        TextButton(
+
+        FilledTonalButton(
             onClick = {
                 val url = context.getString(R.string.report_issue_url)
                 val intent = Intent(Intent.ACTION_VIEW, url.toUri())
                 context.startActivity(intent)
             },
+            modifier = Modifier.weight(1f),
+            shape = pillShape,
+            contentPadding = pillPadding,
             colors = buttonColors,
         ) {
-            Text(text = stringResource(R.string.report_issues))
+            Icon(
+                imageVector = Icons.Rounded.BugReport,
+                contentDescription = null,
+                modifier = Modifier.size(18.dp),
+            )
+            Spacer(modifier = Modifier.width(8.dp))
+            Text(
+                text = stringResource(R.string.report_issues),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
         }
     }
 }
