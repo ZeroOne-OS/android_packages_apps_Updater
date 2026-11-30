@@ -22,15 +22,23 @@ object InstallUtils {
     }
 
     @JvmStatic
-    fun getBlockedReason(update: Update) = when {
-        !DeviceInfoUtils.isDowngradingAllowed &&
-                (update.timestamp < DeviceInfoUtils.buildDateTimestamp ||
-                        update.osSdkLevel < DeviceInfoUtils.sdkLevel) -> BlockedReason.DOWNGRADE
+    fun getBlockedReason(update: Update): BlockedReason {
+        // osSdkLevel == 0 means unknown (e.g. network updates without os_sdk_level).
+        val knownSdkLevel = update.osSdkLevel > 0
 
-        !DeviceInfoUtils.isMajorUpdateAllowed &&
-                update.osSdkLevel > DeviceInfoUtils.sdkLevel -> BlockedReason.VERSION_UNSUPPORTED
+        return when {
+            !DeviceInfoUtils.isDowngradingAllowed &&
+                    (update.timestamp < DeviceInfoUtils.buildDateTimestamp ||
+                            (knownSdkLevel && update.osSdkLevel < DeviceInfoUtils.sdkLevel)) ->
+                BlockedReason.DOWNGRADE
 
-        else -> BlockedReason.NONE
+            !DeviceInfoUtils.isMajorUpdateAllowed &&
+                    knownSdkLevel &&
+                    update.osSdkLevel > DeviceInfoUtils.sdkLevel ->
+                BlockedReason.VERSION_UNSUPPORTED
+
+            else -> BlockedReason.NONE
+        }
     }
 
     @JvmStatic

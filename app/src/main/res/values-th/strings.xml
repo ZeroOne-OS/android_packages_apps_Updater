@@ -54,4 +54,12 @@
     <string name="new_updates_channel_title">การอัปเดตใหม่</string>
     <string name="ongoing_channel_title">การดาวน์โหลดที่กำลังดำเนินอยู่</string>
     <string name="update_failed_channel_title">การอัปเดตล้มเหลว</string>
+    <string name="display_name">อัปเดต</string>
+    <string name="installing_update">กำลังติดตั้งแพ็คเกจการอัพเดท</string>
+    <string name="installing_update_finished">ติดตั้งการอัปเดตเรียบร้อยแล้ว</string>
+    <string name="menu_preferences">การตั้งค่า</string>
+    <string name="menu_auto_updates_check">ตรวจสอบการอัปเดตอัตโนมัติ</string>
+    <string name="menu_auto_delete_updates">ลบการอัปเดตเมื่อติดตั้งเสร็จสิ้น</string>
+    <string name="header_last_updates_check">ตรวจสอบล่าสุด: <xliff:g id="date" example="1 January 1970">%1$s</xliff:g> (<xliff:g id="time" example="01:23">%2$s</xliff:g>)</string>
+    <string name="cancel_installation_dialog_message">ยกเลิกการติดตั้งหรือไม่</string>
 </resources>

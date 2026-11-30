@@ -27,16 +27,12 @@
     <string name="menu_export_update">Às-phortaich an t-ùrachadh</string>
     <string name="menu_ab_perf_mode">Cuir prìomhachas air pròiseas an ùrachaidh</string>
     <string name="menu_update_recovery">Ùraich an t-aiseag</string>
-    <string name="toast_forced_update_recovery">Cha ghabh ùrachadh air aiseag DerpFest a chur à comas air an uidheam seo.</string>
     <string name="snack_updates_found">Chaidh ùrachadh a lorg</string>
     <string name="snack_no_updates_found">Cha deach ùrachadh a lorg</string>
     <string name="snack_download_failed">Dh’fhàillig an luchdadh a-nuas. Thoir sùil air a’ cheangal ris an eadar-lìon agad is feuch ris a-rithist an ceann greis.</string>
     <string name="snack_download_verification_failed">Dh’fhàillig le dearbhadh an ùrachaidh.</string>
     <string name="snack_download_verified">Tha an luchdadh a-nuas deiseil.</string>
     <string name="snack_update_not_installable">Chan urrainn dhut an t-ùrachadh seo a’ stàladh air an togail làithreach agad.</string>
-    <string name="header_title_text">DerpFest\n%1$s</string>
-    <string name="header_android_version">Android <xliff:g id="version" example="7.1.2">%1$s</xliff:g></string>
-    <string name="header_last_updates_check">An sgrùdadh mu dheireadh: <xliff:g id="date" example="1 January 1970">%1$s</xliff:g> (<xliff:g id="time" example="01:23">%2$s</xliff:g>)</string>
     <string name="list_build_version">DerpFest <xliff:g id="version" example="14.1">%1$s</xliff:g></string>
     <string name="list_build_version_date">DerpFest <xliff:g id="version" example="14.1">%1$s</xliff:g> – <xliff:g id="date" example="July 11, 2017">%2$s</xliff:g></string>
     <string name="list_verifying_update">A’ dearbhadh an ùrachaidh</string>
@@ -61,4 +57,13 @@
     <string name="new_updates_channel_title">Ùrachaidhean</string>
     <string name="ongoing_channel_title">’Ga luchdadh a-nuas</string>
     <string name="update_failed_channel_title">Dh’fhàillig leis an ùrachadh</string>
+    <string name="display_name">An t-ùraichear</string>
+    <string name="installing_update">A’ stàladh pacaid ùrachaidh</string>
+    <string name="installing_update_finished">Chaidh an t-ùrachadh a stàladh</string>
+    <string name="menu_preferences">Roghainnean</string>
+    <string name="menu_auto_updates_check">Thoir sùil airson ùrachaidhean gu fèin-obrachail</string>
+    <string name="menu_auto_delete_updates">Sguab às na h-ùrachaidhean às dèidh an stàlaidh</string>
+    <string name="header_android_version">Android <xliff:g id="version" example="7.1.2">%1$s</xliff:g></string>
+    <string name="header_last_updates_check">An sgrùdadh mu dheireadh: <xliff:g id="date" example="1 January 1970">%1$s</xliff:g> (<xliff:g id="time" example="01:23">%2$s</xliff:g>)</string>
+    <string name="cancel_installation_dialog_message">An sguir thu dhen stàladh?</string>
 </resources>

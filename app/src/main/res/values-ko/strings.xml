@@ -35,16 +35,12 @@
     <string name="menu_metered_network_warning">모바일 데이터 사용 경고</string>
     <string name="menu_ab_perf_mode">우선 업데이트</string>
     <string name="menu_update_recovery">복구 모드 업데이트</string>
-    <string name="toast_forced_update_recovery">이 기기에서는 DerpFest 복구 모드 업데이트를 비활성화할 수 없습니다.</string>
     <string name="snack_updates_found">새 업데이트 발견</string>
     <string name="snack_no_updates_found">새로운 업데이트 없음</string>
     <string name="snack_download_failed">다운로드에 실패했습니다. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.</string>
     <string name="snack_download_verification_failed">업데이트 검증에 실패했습니다.</string>
     <string name="snack_download_verified">다운로드가 완료되었습니다.</string>
     <string name="snack_update_not_installable">현재 빌드에서는 이 업데이트를 설치할 수 없습니다.</string>
-    <string name="header_title_text">DerpFest\n%1$s</string>
-    <string name="header_android_version">Android <xliff:g id="version" example="7.1.2">%1$s</xliff:g></string>
-    <string name="header_last_updates_check">마지막 확인: <xliff:g id="date" example="1 January 1970">%1$s</xliff:g> (<xliff:g id="time" example="01:23">%2$s</xliff:g>)</string>
     <string name="list_build_version">DerpFest <xliff:g id="version" example="14.1">%1$s</xliff:g></string>
     <string name="list_build_version_date">DerpFest <xliff:g id="version" example="14.1">%1$s</xliff:g> - <xliff:g id="date" example="July 11, 2017">%2$s</xliff:g></string>
     <string name="list_download_progress_newer"><xliff:g id="filesize_without_unit" example="12.2">%1$s</xliff:g> / <xliff:g id="filesize_without_unit" example="310 MB">%2$s</xliff:g></string>
@@ -75,10 +71,6 @@
     <string name="new_updates_channel_title">새 업데이트</string>
     <string name="ongoing_channel_title">진행 중인 다운로드</string>
     <string name="update_failed_channel_title">업데이트 실패</string>
-    <string name="info_dialog_title">알고 계신가요?</string>
-    <string name="info_dialog_message">DerpFest 업데이트는 전체 설치 패키지입니다. 중간에 몇 개 버전을 건너뛰었더라도 가장 최신 버전만 설치하면 됩니다!</string>
-    <string name="info_dialog_ok">정보 감사합니다!</string>
-    <string name="local_update_import">로컬 업데이트</string>
     <string name="local_update_import_progress">로컬 업데이트 가져오는 중\u2026</string>
     <string name="local_update_import_failure">로컬 업데이트를 가져오지 못했습니다.</string>
     <string name="local_update_name">로컬 업데이트</string>

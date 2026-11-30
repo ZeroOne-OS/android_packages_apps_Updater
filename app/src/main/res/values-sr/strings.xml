@@ -31,9 +31,6 @@
     <string name="snack_download_verification_failed">Неуспешна провера ажурирања.</string>
     <string name="snack_download_verified">Преузимање је завршено.</string>
     <string name="snack_update_not_installable">Није могуће инсталирати ово анжурирање преко ваше верзије система.</string>
-    <string name="header_title_text">DerpFest\n%1$s</string>
-    <string name="header_android_version">Android <xliff:g id="верзија" example="7.1.2">%1$s </xliff:g></string>
-    <string name="header_last_updates_check">Последњи пут проверено: <xliff:g id="date" example="1 January 1970">%1$s</xliff:g> (<xliff:g id="time" example="01:23">%2$s</xliff:g>)</string>
     <string name="list_build_version">DerpFest <xliff:g id="version" example="14.1">%1$s</xliff:g></string>
     <string name="list_build_version_date">DerpFest <xliff:g id="version" example="14.1">%1$s </xliff:g> - <xliff:g id="date" example="July 11, 2017">%2$s </xliff:g></string>
     <string name="list_verifying_update">Верификација анжурирања</string>
@@ -58,4 +55,13 @@
     <string name="new_updates_channel_title">Нова ажурирања</string>
     <string name="ongoing_channel_title">Преузимања у току</string>
     <string name="update_failed_channel_title">Неуспешно ажурирање</string>
+    <string name="display_name">Ажурирања</string>
+    <string name="installing_update">Инсталирање ажурирања</string>
+    <string name="installing_update_finished">Инсталиране исправке</string>
+    <string name="menu_preferences">Подешавања</string>
+    <string name="menu_auto_updates_check">Аутоматски провери ажурирања</string>
+    <string name="menu_auto_delete_updates">Обриши ажурирања након инсталације</string>
+    <string name="header_android_version">Android <xliff:g id="верзија" example="7.1.2">%1$s </xliff:g></string>
+    <string name="header_last_updates_check">Последњи пут проверено: <xliff:g id="date" example="1 January 1970">%1$s</xliff:g> (<xliff:g id="time" example="01:23">%2$s</xliff:g>)</string>
+    <string name="cancel_installation_dialog_message">Откажи инсталацију?</string>
 </resources>

@@ -32,9 +32,6 @@
     <string name="snack_download_verification_failed">Ferifikaasje fan de fernijing mislearre.</string>
     <string name="snack_download_verified">Downloaden foltôge.</string>
     <string name="snack_update_not_installable">Dizze fernijing kin net ynstallearre wurde boppe-op de aktuele ferzje.</string>
-    <string name="header_title_text">DerpFest\n%1$s</string>
-    <string name="header_android_version">Android <xliff:g id="version" example="7.1.2">%1$s</xliff:g></string>
-    <string name="header_last_updates_check">Lêst kontrolearre: <xliff:g id="date" example="1 January 1970">%1$s</xliff:g> (<xliff:g id="time" example="01:23">%2$s</xliff:g>)</string>
     <string name="list_build_version">DerpFest <xliff:g id="version" example="14.1">%1$s</xliff:g></string>
     <string name="list_build_version_date">DerpFest <xliff:g id="version" example="14.1">%1$s</xliff:g> - <xliff:g id="date" example="July 11, 2017">%2$s</xliff:g></string>
     <string name="list_verifying_update">Fernijing ferifiearje</string>
@@ -59,4 +56,13 @@
     <string name="new_updates_channel_title">Nije fernijingen</string>
     <string name="ongoing_channel_title">Aktuele downloads</string>
     <string name="update_failed_channel_title">Fernijing mislearre</string>
+    <string name="display_name">Fernijer</string>
+    <string name="installing_update">Fernijing ynstallearje</string>
+    <string name="installing_update_finished">Fernijing ynstallearre</string>
+    <string name="menu_preferences">Foarkarren</string>
+    <string name="menu_auto_updates_check">Automatysk kontrolearje op fernijingen</string>
+    <string name="menu_auto_delete_updates">Fernijingen fuortsmite neidat se ynstallearre binne</string>
+    <string name="header_android_version">Android <xliff:g id="version" example="7.1.2">%1$s</xliff:g></string>
+    <string name="header_last_updates_check">Lêst kontrolearre: <xliff:g id="date" example="1 January 1970">%1$s</xliff:g> (<xliff:g id="time" example="01:23">%2$s</xliff:g>)</string>
+    <string name="cancel_installation_dialog_message">Ynstallaasje annulearje?</string>
 </resources>

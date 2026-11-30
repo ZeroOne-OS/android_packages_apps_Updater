@@ -28,9 +28,6 @@
     <string name="snack_download_verification_failed">Oppdateringsbekreftelsen mislyktes.</string>
     <string name="snack_download_verified">Nedlasting fullført.</string>
     <string name="snack_update_not_installable">Denne oppdateringen kan ikke installeres over gjeldende installasjon.</string>
-    <string name="header_title_text">DerpFest\n%1$s</string>
-    <string name="header_android_version">Android <xliff:g id="version" example="7.1.2">%1$s</xliff:g></string>
-    <string name="header_last_updates_check">Sist sjekket: <xliff:g id="date" example="1 January 1970">%1$s</xliff:g> (<xliff:g id="time" example="01:23">%2$s</xliff:g>)</string>
     <string name="list_build_version">DerpFest <xliff:g id="version" example="14.1">%1$s</xliff:g></string>
     <string name="list_build_version_date">DerpFest <xliff:g id="version" example="14.1">%1$s</xliff:g> - <xliff:g id="date" example="July 11, 2017">%2$s</xliff:g></string>
     <string name="list_verifying_update">Bekrefter oppdatering</string>
@@ -53,4 +50,13 @@
     <string name="blocked_update_dialog_message">Denne oppdateringen kan ikke installeres med oppdateringsappen. Les <xliff:g id="info_url">%1$s</xliff:g> for mer informasjon.</string>
     <string name="new_updates_channel_title">Nye oppdateringer</string>
     <string name="update_failed_channel_title">Oppdatering feilet</string>
+    <string name="display_name">Oppdaterer</string>
+    <string name="installing_update">Installerer oppdateringspakke</string>
+    <string name="installing_update_finished">Oppdatering installert</string>
+    <string name="menu_preferences">Innstillinger</string>
+    <string name="menu_auto_updates_check">Auto-oppdateringssjekk</string>
+    <string name="menu_auto_delete_updates">Slett oppdateringer når installert</string>
+    <string name="header_android_version">Android <xliff:g id="version" example="7.1.2">%1$s</xliff:g></string>
+    <string name="header_last_updates_check">Sist sjekket: <xliff:g id="date" example="1 January 1970">%1$s</xliff:g> (<xliff:g id="time" example="01:23">%2$s</xliff:g>)</string>
+    <string name="cancel_installation_dialog_message">Vil du avbryte installasjonen?</string>
 </resources>

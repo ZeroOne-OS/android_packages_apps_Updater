@@ -31,9 +31,6 @@
     <string name="snack_download_verification_failed">Eguneraketaren egiaztaketak huts egin du.</string>
     <string name="snack_download_verified">Deskarga osatuta.</string>
     <string name="snack_update_not_installable">Eguneraketa hau ezin da instalatu uneko konpilazioaren gainean.</string>
-    <string name="header_title_text">DerpFest\n%1$s</string>
-    <string name="header_android_version">Android <xliff:g id="version" example="7.1.2">%1$s</xliff:g></string>
-    <string name="header_last_updates_check">Azken egiaztaketa: <xliff:g id="date" example="1 January 1970">%1$s</xliff:g> (<xliff:g id="time" example="01:23">%2$s</xliff:g>)</string>
     <string name="list_build_version">DerpFest <xliff:g id="version" example="14.1">%1$s</xliff:g></string>
     <string name="list_build_version_date">DerpFest <xliff:g id="version" example="14.1">%1$s</xliff:g> - <xliff:g id="date" example="July 11, 2017">%2$s</xliff:g></string>
     <string name="list_verifying_update">Eguneraketa egiaztatzen</string>
@@ -58,4 +55,13 @@
     <string name="new_updates_channel_title">Eguneraketa berriak</string>
     <string name="ongoing_channel_title">Deskargak abian</string>
     <string name="update_failed_channel_title">Eguneraketak huts egin du</string>
+    <string name="display_name">Eguneratzailea</string>
+    <string name="installing_update">Eguneraketa-paketea instalatzen</string>
+    <string name="installing_update_finished">Eguneraketa instalatuta</string>
+    <string name="menu_preferences">Hobespenak</string>
+    <string name="menu_auto_updates_check">Eguneraketen egiaztaketa automatikoa</string>
+    <string name="menu_auto_delete_updates">Ezabatu eguneraketak instalatutakoan</string>
+    <string name="header_android_version">Android <xliff:g id="version" example="7.1.2">%1$s</xliff:g></string>
+    <string name="header_last_updates_check">Azken egiaztaketa: <xliff:g id="date" example="1 January 1970">%1$s</xliff:g> (<xliff:g id="time" example="01:23">%2$s</xliff:g>)</string>
+    <string name="cancel_installation_dialog_message">Ezeztatu instalazioa?</string>
 </resources>

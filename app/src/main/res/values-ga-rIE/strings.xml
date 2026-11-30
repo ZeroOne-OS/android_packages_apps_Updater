@@ -64,16 +64,22 @@
     <string name="menu_ab_perf_mode_summary">Luasghéarú a dhéanamh ar nuashonruithe ar chostas feidhmíochta na ngléasanna</string>
     <string name="menu_ab_perf_mode_summary_charging">Cumasaithe go huathoibríoch agus muirearú ar chumhacht AC</string>
     <string name="menu_update_recovery">Nuashonraigh aisghabháil</string>
-    <string name="toast_forced_update_recovery">Tá sé dodhéanta nuashonruithe DerpFest Recovery a dhíchumasú ar an ngléas seo.</string>
+    <string name="menu_update_recovery_summary">Nuashonraigh an deighilt aisghabhála mar aon leis an gcóras oibriúcháin</string>
     <string name="snack_updates_found">Nuashonruithe nua aimsithe</string>
     <string name="snack_no_updates_found">Níor aimsíodh aon nuashonruithe nua</string>
     <string name="snack_download_failed">Theip ar an íoslódáil. Seiceáil do cheangal idirlín agus bain triail eile as ar ball.</string>
     <string name="snack_download_verification_failed">Theip ar fhíorú an nuashonraithe.</string>
     <string name="snack_download_verified">Íoslódáil críochnaithe.</string>
     <string name="snack_update_not_installable">Ní féidir an nuashonrú seo a shuiteáil ar bharr an leagan reatha.</string>
-    <string name="header_title_text">DerpFest\n%1$s</string>
-    <string name="header_android_version">Android <xliff:g id="version" sampla="7.1.2">%1$s</xliff:g></string>
-    <string name="header_last_updates_check">Seiceáladh seo caite: <xliff:g id="date" example="1 Eanáir 1970">%1$s</xliff:g> (<xliff:g id="time" sampla="01:23">%2$s</xliff:g>)</string>
+    <string name="header_android_version">Android <xliff:g id="version" example="16">%1$s</xliff:g></string>
+    <string name="build_date">Dáta tógála</string>
+    <string name="security_update">Nuashonrú slándála</string>
+    <string name="show_changelog">Athruithe le déanaí</string>
+    <string name="report_issues">Tuairiscigh fadhbanna</string>
+    <string name="header_review_updates">Athbhreithnigh nuashonruithe agus athruithe le déanaí ar</string>
+    <string name="found_bug">An bhfuair tú fabht? Tuairiscigh é lenár dtreoir tuairiscithe fabht:</string>
+    <string name="updates_zero_state_title">Níl aon nuashonruithe ar fáil</string>
+    <string name="updates_zero_state_description">Beidh leaganacha nua den fheiste seo le feiceáil anseo nuair a bheidh siad ar fáil.</string>
     <string name="list_build_version">DerpFest <xliff:g id="version" example="14.1">%1$s</xliff:g></string>
     <string name="list_build_version_date">DerpFest <xliff:g id="version" example="14.1">%1$s</xliff:g> - <xliff:g id="date" example="July 11, 2017">%2$s</xliff:g></string>
     <string name="list_update_size">Méid an nuashonraithe: <xliff:g id="size" example="1.34 GB">%1$s</xliff:g></string>
@@ -119,10 +125,8 @@
     <string name="new_updates_channel_title">Nuashonruithe nua</string>
     <string name="ongoing_channel_title">Íoslódálacha leanúnacha</string>
     <string name="update_failed_channel_title">Theip ar an nuashonrú</string>
-    <string name="info_dialog_title">An raibh a fhios agat?</string>
-    <string name="info_dialog_message">Is pacáistí suiteála iomlána iad nuashonruithe DerpFest. Ciallaíonn sé sin nach féidir leat ach an nuashonrú is déanaí a shuiteáil i gcónaí, fiú mura ndearna tú roinnt eatarthu!</string>
-    <string name="info_dialog_ok">Go raibh maith agat as an eolas!</string>
-    <string name="local_update_import">Nuashonrú áitiúil</string>
+    <string name="local_update_import">Suiteáil nuashonrú áitiúil</string>
+    <string name="local_update_import_summary">Roghnaigh comhad nuashonraithe le suiteáil</string>
     <string name="local_update_import_progress">Nuashonrú logánta á iompórtáil\u2026</string>
     <string name="local_update_import_success_title">Nuashonrú allmhairithe</string>
     <string name="local_update_import_success_message">Dáta tógála:<xliff:g id="build_date" example="Apr 27">%1$s</xliff:g>\n\nTapáil an nuashonrú allmhairithe chun na gníomhartha atá ar fáil a fheiceáil.</string>

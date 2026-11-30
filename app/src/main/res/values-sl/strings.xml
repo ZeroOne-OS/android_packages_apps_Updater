@@ -64,18 +64,30 @@
     <string name="menu_ab_perf_mode_summary">Pospeši posodobitve na račun zmogljivosti naprave</string>
     <string name="menu_ab_perf_mode_summary_charging">Omogoči samodejno med polnjenjem iz omrežnega polnilnika</string>
     <string name="menu_update_recovery">Posodobi obnovitev</string>
-    <string name="toast_forced_update_recovery">Ni mogoče onemogočiti posodobitev obnovitve DerpFest na tej napravi.</string>
+    <string name="menu_update_recovery_summary">Posodobi obnovitev skupaj z OS-om</string>
     <string name="snack_updates_found">Najdene nove posodobitve</string>
     <string name="snack_no_updates_found">Ni najdenih novih posodobitev</string>
     <string name="snack_download_failed">Prenos ni uspel. Preverite svojo internetno povezavo in poskusite znova kasneje.</string>
     <string name="snack_download_verification_failed">Preverjanje posodobitve ni uspelo.</string>
     <string name="snack_download_verified">Prenos končan.</string>
     <string name="snack_update_not_installable">Te posodobitve ni mogoče namestiti preko trenutne izgradnje.</string>
-    <string name="header_title_text">DerpFest\n%1$s</string>
-    <string name="header_android_version">Android <xliff:g id="version" example="7.1.2">%1$s</xliff:g></string>
-    <string name="header_last_updates_check">Zadnje preverjanje: <xliff:g id="date" example="1 January 1970">%1$s</xliff:g> (<xliff:g id="time" example="01:23">%2$s</xliff:g>)</string>
+    <string name="header_android_version">Android <xliff:g id="version" example="16">%1$s</xliff:g></string>
+    <string name="build_date">Datum izgradnje</string>
+    <string name="security_update">Varnostna posodobitev</string>
+    <string name="show_changelog">Nedavne spremembe</string>
+    <string name="report_issues">Prijavi težave</string>
+    <string name="header_review_updates">Preglej posodobitve in nedavne spremembe na</string>
+    <string name="found_bug">Najdena napaka? Prijavite jo z našim vodičem za prijavo napake:</string>
+    <string name="updates_zero_state_title">Ni razpoložljivih posodobitev</string>
+    <string name="updates_zero_state_description">Nove izgradnje za to napravo se bodo pojavile tukaj, ko bodo na voljo.</string>
     <string name="list_build_version">DerpFest <xliff:g id="version" example="14.1">%1$s</xliff:g></string>
     <string name="list_build_version_date">DerpFest <xliff:g id="version" example="14.1">%1$s</xliff:g> - <xliff:g id="date" example="July 11, 2017">%2$s</xliff:g></string>
+    <string name="list_update_size">Velikost posodobitve: <xliff:g id="size" example="1.34 GB">%1$s</xliff:g></string>
+    <string name="list_security_update">Varnostna posodobitev: <xliff:g id="date" example="Jan 2026">%1$s</xliff:g></string>
+    <string name="list_major_android_upgrade">Večja Android posodobitev</string>
+    <string name="list_full_install">Polna namestitev: Varno za namestitev prek katere koli izgradnje</string>
+    <string name="list_major_upgrade_recovery_install">Večje  <xliff:g id="brand_name" example="LineageOS">%1$s</xliff:g> nadgradnje različice morajo biti nameščene ročno. Obrnite se na vodič za vašo napravo za nadaljevanje.</string>
+    <string name="list_downgrade_blocked">Ta izgradnja je starejša od nameščenega sistema in je ni mogoče uveljaviti.</string>
     <string name="list_download_progress_newer"><xliff:g id="filesize_without_unit" example="12.2">%1$s</xliff:g> od <xliff:g id="filesize_without_unit" example="310 MB">%2$s</xliff:g></string>
     <string name="list_download_progress_eta_newer"><xliff:g id="filesize_without_unit" example="12.2">%1$s</xliff:g> od <xliff:g id="filesize_without_unit" example="310 MB">%2$s</xliff:g> (<xliff:g id="eta" example="3 minutes left">%3$s</xliff:g>)</string>
     <string name="list_verifying_update">Preverjanje posodobitve</string>
@@ -112,11 +124,9 @@
     <string name="export_channel_title">Zaključek izvoza</string>
     <string name="new_updates_channel_title">Nove posodobitve</string>
     <string name="ongoing_channel_title">Prenosi v teku</string>
-    <string name="update_failed_channel_title">Posodobitev je spodletela</string>
-    <string name="info_dialog_title">Ali ste vedeli?</string>
-    <string name="info_dialog_message">DerpFest posodobitve so polni namestitveni paketi. To pomeni, da lahko vedno namestite samo zadnjo posodobitev tudi, če ste jih vmes nekaj preskočili!</string>
-    <string name="info_dialog_ok">Hvala za informacije!</string>
-    <string name="local_update_import">Lokalna posodobitev</string>
+    <string name="update_failed_channel_title">Posodobitev ni uspela</string>
+    <string name="local_update_import">Namesti lokalno posodobitev</string>
+    <string name="local_update_import_summary">Izberite posodobitveno datoteko za namestitev</string>
     <string name="local_update_import_progress">Uvažanje lokalne posodobitve \u2026</string>
     <string name="local_update_import_success_title">Posodobitev uvožena</string>
     <string name="local_update_import_success_message">Datum izgradnje: <xliff:g id="build_date" example="Apr 27">%1$s</xliff:g>\n\nTapnite uvoženo posodobitev za ogled razpoložljivih dejanj.</string>

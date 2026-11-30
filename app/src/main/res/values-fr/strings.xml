@@ -65,18 +65,30 @@
     <string name="menu_ab_perf_mode_summary">Accélérer les mises à jour au détriment des performances de l\'appareil</string>
     <string name="menu_ab_perf_mode_summary_charging">Activé automatiquement lors de la mise en charge</string>
     <string name="menu_update_recovery">Mettre à jour la récupération</string>
-    <string name="toast_forced_update_recovery">Il est impossible de désactiver les mises à jour de la récupération de DerpFest sur cet appareil.</string>
+    <string name="menu_update_recovery_summary">Mettre à jour la partition de récupération en même temps que le système d\'exploitation</string>
     <string name="snack_updates_found">Nouvelles mises à jour disponibles</string>
     <string name="snack_no_updates_found">Aucune nouvelle mise à jour disponible</string>
     <string name="snack_download_failed">Le téléchargement a échoué. Vérifiez votre connexion internet et réessayez ultérieurement.</string>
     <string name="snack_download_verification_failed">La vérification de la mise à jour a échoué.</string>
     <string name="snack_download_verified">Téléchargement terminé.</string>
     <string name="snack_update_not_installable">Cette mise à jour ne peut pas être installée sur votre version actuelle.</string>
-    <string name="header_title_text">DerpFest\n%1$s</string>
-    <string name="header_android_version">Android <xliff:g id="version" example="7.1.2">%1$s</xliff:g></string>
-    <string name="header_last_updates_check">Dernière vérification : <xliff:g id="date" example="1 January 1970">%1$s</xliff:g> (<xliff:g id="time" example="01:23">%2$s</xliff:g>)</string>
+    <string name="header_android_version">Android <xliff:g id="version" example="16">%1$s</xliff:g></string>
+    <string name="build_date">Date de compilation</string>
+    <string name="security_update">Mise à jour de sécurité</string>
+    <string name="show_changelog">Modifications récentes</string>
+    <string name="report_issues">Signaler les bugs</string>
+    <string name="header_review_updates">Vérifier les mises à jour et les modifications récentes sur</string>
+    <string name="found_bug">Vous avez trouvé un bug ? Signalez-le avec notre guide de rapport de bug :</string>
+    <string name="updates_zero_state_title">Aucune mise à jour disponible</string>
+    <string name="updates_zero_state_description">Les nouvelles versions pour cet appareil apparaîtront ici quand elles seront disponibles.</string>
     <string name="list_build_version">DerpFest <xliff:g id="version" example="14.1">%1$s</xliff:g></string>
     <string name="list_build_version_date">DerpFest <xliff:g id="version" example="14.1">%1$s</xliff:g> - <xliff:g id="date" example="July 11, 2017">%2$s</xliff:g></string>
+    <string name="list_update_size">Taille de la mise à jour : <xliff:g id="size" example="1.34 GB">%1$s</xliff:g></string>
+    <string name="list_security_update">Mise à jour de sécurité : <xliff:g id="date" example="Jan 2026">%1$s</xliff:g></string>
+    <string name="list_major_android_upgrade">Mise à jour majeure d\'Android</string>
+    <string name="list_full_install">Installation complète : peut être installée sans risque par-dessus n\'importe quelle version antérieure</string>
+    <string name="list_major_upgrade_recovery_install">Les mises à jour majeures de version de <xliff:g id="brand_name" example="LineageOS">%1$s</xliff:g> doivent être installées manuellement. Référez-vous au guide de votre appareil pour continuer.</string>
+    <string name="list_downgrade_blocked">Cette version est plus ancienne que le système installé et ne peut pas être appliquée.</string>
     <string name="list_download_progress_newer"><xliff:g id="filesize_without_unit" example="12.2">%1$s</xliff:g> sur <xliff:g id="filesize_without_unit" example="310 MB">%2$s</xliff:g></string>
     <string name="list_download_progress_eta_newer"><xliff:g id="filesize_without_unit" example="12.2">%1$s</xliff:g> sur <xliff:g id="filesize_without_unit" example="310 MB">%2$s</xliff:g> (<xliff:g id="eta" example="3 minutes left">%3$s</xliff:g>)</string>
     <string name="list_verifying_update">Vérification de la mise à jour en cours</string>
@@ -114,10 +126,8 @@
     <string name="new_updates_channel_title">Nouvelles mises à jour</string>
     <string name="ongoing_channel_title">Téléchargements en cours</string>
     <string name="update_failed_channel_title">Échec de la mise à jour</string>
-    <string name="info_dialog_title">Le saviez-vous ?</string>
-    <string name="info_dialog_message">Les mises à jour de DerpFest sont des paquets d\'installation complets. Cela signifie que vous ne pouvez installer que la dernière mise à jour, même si vous en avez ignorées entre temps !</string>
-    <string name="info_dialog_ok">Merci pour l\'information !</string>
-    <string name="local_update_import">Mise à jour locale</string>
+    <string name="local_update_import">Installer une mise à jour en local</string>
+    <string name="local_update_import_summary">Sélectionner le fichier de mise à jour à installer</string>
     <string name="local_update_import_progress">Importation de la mise à jour locale\u2026</string>
     <string name="local_update_import_success_title">Mise à jour importée</string>
     <string name="local_update_import_success_message">Date de compilation : <xliff:g id="build_date" example="Apr 27">%1$s</xliff:g>\n\nAppuyez sur la mise à jour importée pour voir les actions disponibles.</string>

@@ -65,18 +65,30 @@
     <string name="menu_ab_perf_mode_summary">デバイスのパフォーマンスを犠牲にしてアップデートを高速化する</string>
     <string name="menu_ab_perf_mode_summary_charging">AC 電源充電中に自動的に有効にする</string>
     <string name="menu_update_recovery">リカバリーを更新</string>
-    <string name="toast_forced_update_recovery">このデバイスでは DerpFest Recovery のアップデートを無効にすることはできません。</string>
+    <string name="menu_update_recovery_summary">OS とともにリカバリパーティションもアップデート</string>
     <string name="snack_updates_found">アップデートが見つかりました</string>
     <string name="snack_no_updates_found">新しいアップデートはありません</string>
     <string name="snack_download_failed">ダウンロードに失敗しました。インターネット接続を確認して、もう一度やり直してください。</string>
     <string name="snack_download_verification_failed">アップデートの検証に失敗しました</string>
     <string name="snack_download_verified">ダウンロード完了</string>
     <string name="snack_update_not_installable">このアップデートは現在のビルドに上書きインストールできません</string>
-    <string name="header_title_text">DerpFest\n%1$s</string>
-    <string name="header_android_version">Android <xliff:g id="version" example="7.1.2">%1$s</xliff:g></string>
-    <string name="header_last_updates_check">最終確認: <xliff:g id="date" example="1 January 1970">%1$s</xliff:g> (<xliff:g id="time" example="01:23">%2$s</xliff:g>)</string>
+    <string name="header_android_version">Android <xliff:g id="version" example="16">%1$s</xliff:g></string>
+    <string name="build_date">ビルド日時</string>
+    <string name="security_update">セキュリティアップデート</string>
+    <string name="show_changelog">最新の変更点</string>
+    <string name="report_issues">問題を報告する</string>
+    <string name="header_review_updates">アップデートと最新の変更点を確認する</string>
+    <string name="found_bug">バグを見つけましたか？バグレポートガイドの通りに報告してください：</string>
+    <string name="updates_zero_state_title">アップデートはありません</string>
+    <string name="updates_zero_state_description">利用可能な場合、このデバイスの新しいビルドがここに表示されます。</string>
     <string name="list_build_version">DerpFest <xliff:g id="version" example="14.1">%1$s</xliff:g></string>
     <string name="list_build_version_date">DerpFest <xliff:g id="version" example="14.1">%1$s</xliff:g> - <xliff:g id="date" example="July 11, 2017">%2$s</xliff:g></string>
+    <string name="list_update_size">アップデートのサイズ: <xliff:g id="size" example="1.34 GB">%1$s</xliff:g></string>
+    <string name="list_security_update">セキュリティアップデート: <xliff:g id="date" example="Jan 2026">%1$s</xliff:g></string>
+    <string name="list_major_android_upgrade">メジャー Android アップグレード</string>
+    <string name="list_full_install">フルインストール：以前のビルドにも安全にインストールできます</string>
+    <string name="list_major_upgrade_recovery_install">メジャー <xliff:g id="brand_name" example="LineageOS">%1$s</xliff:g> バージョンアップグレードは手動でインストールする必要があります。続行するにはデバイスのガイドを参照してください。</string>
+    <string name="list_downgrade_blocked">このビルドはインストールされているシステムよりも古いため適用できません。</string>
     <string name="list_download_progress_newer"><xliff:g id="filesize_without_unit" example="12.2">%1$s</xliff:g> / <xliff:g id="filesize_without_unit" example="310 MB">%2$s</xliff:g></string>
     <string name="list_download_progress_eta_newer"><xliff:g id="filesize_without_unit" example="12.2">%1$s</xliff:g> / <xliff:g id="filesize_without_unit" example="310 MB">%2$s</xliff:g> (<xliff:g id="eta" example="3 minutes left">%3$s</xliff:g>)</string>
     <string name="list_verifying_update">アップデートを確認</string>
@@ -113,10 +125,6 @@
     <string name="new_updates_channel_title">新しいアップデート</string>
     <string name="ongoing_channel_title">ダウンロード中</string>
     <string name="update_failed_channel_title">更新に失敗しました</string>
-    <string name="info_dialog_title">ご存知ですか?</string>
-    <string name="info_dialog_message">DerpFest のアップデートは完全なインストールパッケージです。つまり、いくつかのアップデートをスキップしても、最新のアップデートのみをインストールするだけで良いのです！</string>
-    <string name="info_dialog_ok">ありがとうございます！</string>
-    <string name="local_update_import">ローカルアップデート</string>
     <string name="local_update_import_progress">ローカルアップデートをインポート中\u2026</string>
     <string name="local_update_import_success_title">アップデートをインポートしました</string>
     <string name="local_update_import_success_message">ビルド日: <xliff:g id="build_date" example="Apr 27">%1$s</xliff:g>\n\nインポートされたアップデートをタップすると、利用可能なアクションを表示します。</string>
