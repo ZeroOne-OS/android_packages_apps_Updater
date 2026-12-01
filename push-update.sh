@@ -3,7 +3,7 @@
 # SPDX-FileCopyrightText: The LineageOS Project
 # SPDX-License-Identifier: Apache-2.0
 
-updates_dir=/data/lineageos_updates
+updates_dir=/data/zero_updates
 
 # $1 = ZIP
 # $2 = UNVERIFIED (optional)
