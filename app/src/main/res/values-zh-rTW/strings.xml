@@ -65,7 +65,7 @@
     <string name="menu_ab_perf_mode_summary">加快更新速度，但可能影響裝置效能</string>
     <string name="menu_ab_perf_mode_summary_charging">使用交流電源充電時自動啟用</string>
     <string name="menu_update_recovery">更新 Recovery</string>
-    <string name="toast_forced_update_recovery">無法停用此裝置上的 DerpFest Recovery 更新。</string>
+    <string name="toast_forced_update_recovery">無法停用此裝置上的 ZeroOne Recovery 更新。</string>
     <string name="menu_update_recovery_summary">更新作業系統時一併更新復原分割區</string>
     <string name="snack_updates_found">發現新的更新</string>
     <string name="snack_no_updates_found">沒有找到新的更新</string>
@@ -74,7 +74,7 @@
     <string name="snack_download_verification_failed">更新驗證失敗。</string>
     <string name="snack_download_verified">下載已完成。</string>
     <string name="snack_update_not_installable">此更新無法安裝在目前版本上。</string>
-    <string name="header_title_text">DerpFest\n%1$s</string>
+    <string name="header_title_text">ZeroOne\n%1$s</string>
     <string name="header_android_version">Android <xliff:g id="version" example="7.1.2">%1$s</xliff:g></string>
     <string name="preferences_summary">同步、下載與安裝</string>
     <string name="check_for_updates">檢查更新</string>
@@ -94,8 +94,8 @@
     <string name="found_bug">發現問題了嗎？請依照錯誤回報指南回報：</string>
     <string name="updates_zero_state_title">沒有可用的更新</string>
     <string name="updates_zero_state_description">此裝置有新版本時，會顯示在這裡。</string>
-    <string name="list_build_version">DerpFest <xliff:g id="version" example="14.1">%1$s</xliff:g></string>
-    <string name="list_build_version_date">DerpFest <xliff:g id="version" example="14.1">%1$s</xliff:g>-<xliff:g id="date" example="July 11, 2017">%2$s</xliff:g></string>
+    <string name="list_build_version">ZeroOne <xliff:g id="version" example="14.1">%1$s</xliff:g></string>
+    <string name="list_build_version_date">ZeroOne <xliff:g id="version" example="14.1">%1$s</xliff:g>-<xliff:g id="date" example="July 11, 2017">%2$s</xliff:g></string>
     <string name="list_update_size">更新大小：<xliff:g id="size" example="1.34 GB">%1$s</xliff:g></string>
     <string name="list_security_update">安全性更新：<xliff:g id="date" example="Jan 2026">%1$s</xliff:g></string>
     <string name="list_major_android_upgrade">Android 主要版本升級</string>
@@ -144,7 +144,7 @@
     <string name="update_over_metered_network_title">警告</string>
     <string name="update_over_metered_network_message">透過計量付費網路下載的更新檔案有可能會使用較高的行動數據，您要繼續嗎？</string>
     <string name="checkbox_metered_network_warning">不再顯示</string>
-    <string name="menu_view_downloads">查看 <xliff:g id="brand_name" example="DerpFest">%1$s</xliff:g> 下載頁面</string>
+    <string name="menu_view_downloads">查看 <xliff:g id="brand_name" example="ZeroOne">%1$s</xliff:g> 下載頁面</string>
     <string name="menu_metered_network_warning">計量付費網路警告</string>
     <string name="blocked_update_dialog_title">更新已被封鎖</string>
     <string name="blocked_update_dialog_message">無法使用更新應用程式安裝此更新。 有關詳細資訊，請閱讀 <xliff:g id="info_url">%1$s </xliff:g> 。</string>
@@ -155,7 +155,7 @@
     <string name="ongoing_channel_title">目前下載</string>
     <string name="update_failed_channel_title">更新失敗</string>
     <string name="info_dialog_title">您知道嗎？</string>
-    <string name="info_dialog_message">DerpFest 的更新為完整的安裝套件。您可以在跳過中間一些更新的情況下，直接安裝最新的版本。</string>
+    <string name="info_dialog_message">ZeroOne 的更新為完整的安裝套件。您可以在跳過中間一些更新的情況下，直接安裝最新的版本。</string>
     <string name="info_dialog_ok">感謝您提供資料！</string>
     <string name="local_update_import">本機更新</string>
     <string name="local_update_import_summary">選擇要安裝的更新檔案</string>
