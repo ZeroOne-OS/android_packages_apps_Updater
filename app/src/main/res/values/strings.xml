@@ -122,6 +122,7 @@
     <string name="header_download_url" translatable="false">https://github.com/ZeroOne-Android</string>
     <string name="updater_link_telegram">Telegram</string>
     <string name="updater_link_downloads">Downloads</string>
+    <string name="updater_build_official">Official build</string>
     <string name="updater_build_unofficial">Unofficial build</string>
     <string name="updater_maintainer_by">by <xliff:g id="maintainer" example="fakhrads">%1$s</xliff:g></string>
     <string name="found_bug">Found a bug? Report it with our bug report guide:</string>

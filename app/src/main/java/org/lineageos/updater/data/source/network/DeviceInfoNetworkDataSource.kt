@@ -7,6 +7,10 @@ package org.lineageos.updater.data.source.network
 
 import android.content.Context
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.contentOrNull
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import org.lineageos.updater.R
@@ -46,10 +50,37 @@ class DeviceInfoNetworkDataSource(private val context: Context) {
         }
 
         val codename = DeviceInfoUtils.device
-        return json.decodeFromString<NetworkDeviceInfoResponse>(responseBody)
-            .devices
-            .firstOrNull { it.codename.equals(codename, ignoreCase = true) }
-            ?.toDeviceMetadata()
-            ?: DeviceMetadata(telegram = DeviceMetadata.DEFAULT_TELEGRAM)
+        val root = json.parseToJsonElement(responseBody) as? JsonObject
+            ?: return DeviceMetadata(telegram = DeviceMetadata.DEFAULT_TELEGRAM)
+
+        // Legacy array schema: { "devices": [ { "codename": "onyx", ... } ] }
+        if (root["devices"] is JsonArray) {
+            return json.decodeFromString<NetworkDeviceInfoResponse>(responseBody)
+                .devices
+                .firstOrNull { it.codename.equals(codename, ignoreCase = true) }
+                ?.toDeviceMetadata()
+                ?: DeviceMetadata(telegram = DeviceMetadata.DEFAULT_TELEGRAM)
+        }
+
+        // ZeroOne OTA map schema: { "onyx": { "name": "POCO F7", "maintainer": "..." } }
+        val deviceEntry = root.entries
+            .firstOrNull { it.key.equals(codename, ignoreCase = true) }
+            ?.value as? JsonObject
+            ?: return DeviceMetadata(telegram = DeviceMetadata.DEFAULT_TELEGRAM)
+
+        val deviceName = deviceEntry.stringField("name") ?: deviceEntry.stringField("device_name")
+        val maintainer = deviceEntry.stringField("maintainer")
+        val supportGroup = deviceEntry.stringField("support_group")
+            ?: deviceEntry.stringField("telegram")
+
+        return NetworkDeviceInfo(
+            codename = codename,
+            deviceName = deviceName,
+            maintainer = maintainer,
+            supportGroup = supportGroup,
+        ).toDeviceMetadata()
     }
+
+    private fun JsonObject.stringField(key: String): String? =
+        (this[key] as? JsonPrimitive)?.contentOrNull?.takeIf(String::isNotBlank)
 }

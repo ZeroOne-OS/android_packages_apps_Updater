@@ -93,15 +93,21 @@ fun UpdaterCard(
     val markHeight = remember(density) { 30.dp }
     val markWidth = markHeight * MARK_ASPECT_RATIO
 
-    val bylineText = if (!maintainer.isNullOrBlank()) {
-        stringResource(R.string.updater_maintainer_by, maintainer)
-    } else {
-        stringResource(R.string.updater_build_unofficial)
+    val isOfficial = remember { DeviceInfoUtils.isOfficial }
+    val buildStatusText = when {
+        isOfficial -> stringResource(R.string.updater_build_official)
+        !maintainer.isNullOrBlank() -> stringResource(R.string.updater_maintainer_by, maintainer)
+        else -> stringResource(R.string.updater_build_unofficial)
     }
     val versionLine = if (buildVersion.isNotBlank()) {
-        "${stringResource(R.string.header_build_version, buildVersion)}  ·  $bylineText"
+        "${stringResource(R.string.header_build_version, buildVersion)}  ·  $buildStatusText"
     } else {
-        bylineText
+        buildStatusText
+    }
+    val maintainerSubline = if (isOfficial && !maintainer.isNullOrBlank()) {
+        stringResource(R.string.updater_maintainer_by, maintainer)
+    } else {
+        null
     }
 
     val telemetryBg = if (isDark) {
@@ -180,6 +186,17 @@ fun UpdaterCard(
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
+
+                    if (maintainerSubline != null) {
+                        Spacer(modifier = Modifier.height(2.dp))
+                        Text(
+                            text = maintainerSubline,
+                            style = MaterialTheme.typography.labelMedium,
+                            color = primaryTone.supporting.copy(alpha = 0.80f),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
                 }
 
                 Spacer(modifier = Modifier.height(24.dp))

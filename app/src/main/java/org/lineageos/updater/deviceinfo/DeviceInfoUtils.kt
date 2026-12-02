@@ -16,6 +16,8 @@ object DeviceInfoUtils : SettingsLibDeviceInfoUtils() {
     private const val PROP_BUILD_DATE = "ro.build.date.utc"
     private const val PROP_BUILD_VERSION = "ro.zeroone.version"
     private const val PROP_DEVICE = "ro.zeroone.device"
+    private const val PROP_RELEASE_TYPE = "ro.zeroone.releasetype"
+    private const val PROP_LINEAGE_RELEASE_TYPE = "ro.lineage.releasetype"
     private const val PROP_NEXT_DEVICE = "ro.updater.next_device"
     private const val PROP_PRODUCT_NAME = "ro.product.name"
     private const val PROP_UPDATER_ALLOW_DOWNGRADING = "zeroone.updater.allow_downgrading"
@@ -33,6 +35,13 @@ object DeviceInfoUtils : SettingsLibDeviceInfoUtils() {
 
     @JvmStatic
     val buildVersion: String = SystemProperties.get(PROP_BUILD_VERSION, "")
+
+    @JvmStatic
+    val releaseType: String = SystemProperties.get(PROP_RELEASE_TYPE, "")
+        .ifBlank { SystemProperties.get(PROP_LINEAGE_RELEASE_TYPE, "") }
+
+    @JvmStatic
+    val isOfficial: Boolean = releaseType.equals("OFFICIAL", ignoreCase = true)
 
     @JvmStatic
     val device: String = SystemProperties.get(
