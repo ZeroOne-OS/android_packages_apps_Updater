@@ -12,11 +12,8 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
-import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -31,23 +28,19 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.rounded.ChevronRight
 import androidx.compose.material.icons.rounded.FolderZip
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalIconButton
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.LargeTopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -57,11 +50,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -73,7 +62,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.android.settingslib.spa.framework.compose.LocalNavController
 import com.android.settingslib.spa.framework.compose.NavControllerWrapper
-import com.android.settingslib.spa.framework.theme.SettingsTheme
 import org.lineageos.updater.controller.UpdaterController
 import org.lineageos.updater.data.DeviceMetadata
 import org.lineageos.updater.data.Update
@@ -92,6 +80,12 @@ import org.lineageos.updater.updatescheck.UpdatesCheckModel
 import org.lineageos.updater.updatescheck.UpdatesCheckState
 import org.lineageos.updater.updatescheck.UpdatesCheckUiState
 import org.lineageos.updater.updatescheck.rememberUpdatesCheckUiState
+import org.zeroone.support.expressive.ConnectedGroup
+import org.zeroone.support.expressive.ConnectedNavRow
+import org.zeroone.support.expressive.ExpressiveTone
+import org.zeroone.support.expressive.Haptic
+import org.zeroone.support.expressive.ZeroOneExpressiveTheme
+import org.zeroone.support.expressive.rememberHaptic
 
 abstract class UpdatesScaffoldActivity : ComponentActivity() {
     private val viewModel by viewModels<UpdatesViewModel>()
@@ -113,7 +107,7 @@ abstract class UpdatesScaffoldActivity : ComponentActivity() {
             }
 
             CompositionLocalProvider(LocalNavController provides navController) {
-                SettingsTheme {
+                ZeroOneExpressiveTheme {
                     val uiState by viewModel.uiState.collectAsState()
                     UpdatesScaffoldContent(
                         uiState = uiState,
@@ -166,7 +160,12 @@ private fun UpdatesScaffoldContent(
     val title = getTitleForUpdateStatus(uiState.updates)
     val updatesCheckUiState = rememberUpdatesCheckUiState(uiState.updatesCheckModel.state)
     val heroStatus = getHeroStatusBadge(uiState.updates, updatesCheckUiState.displayedState)
-    val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
+    val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+    val haptic = rememberHaptic()
+    val isDark = isSystemInDarkTheme()
+    val colorScheme = MaterialTheme.colorScheme
+    val canvasColor = colorScheme.surfaceContainer
+    val buttonContainer = if (isDark) colorScheme.surfaceContainerHigh else colorScheme.surfaceContainerLowest
 
     val actionDialogState = remember { mutableStateOf<AlertDialogState?>(null) }
     actionDialogState.value?.let { dialog ->
@@ -176,32 +175,31 @@ private fun UpdatesScaffoldContent(
         )
     }
 
-    val colorScheme = MaterialTheme.colorScheme
-
     Scaffold(
         modifier = Modifier
             .fillMaxSize()
             .nestedScroll(scrollBehavior.nestedScrollConnection),
-        containerColor = colorScheme.surface,
+        containerColor = canvasColor,
         topBar = {
-            TopAppBar(
+            LargeTopAppBar(
                 title = {
                     Text(
                         text = title,
-                        style = MaterialTheme.typography.titleLarge.copy(
-                            fontWeight = FontWeight.SemiBold,
-                        ),
+                        fontWeight = FontWeight.Bold,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
                 },
                 navigationIcon = {
                     FilledTonalIconButton(
-                        onClick = onBackClick,
+                        onClick = {
+                            haptic(Haptic.CLICK)
+                            onBackClick()
+                        },
                         modifier = Modifier.padding(start = 8.dp, end = 4.dp),
                         shape = CircleShape,
                         colors = IconButtonDefaults.filledTonalIconButtonColors(
-                            containerColor = colorScheme.surfaceContainerHigh,
+                            containerColor = buttonContainer,
                             contentColor = colorScheme.onSurface,
                         ),
                     ) {
@@ -214,11 +212,14 @@ private fun UpdatesScaffoldContent(
                 },
                 actions = {
                     FilledTonalIconButton(
-                        onClick = onPreferencesClick,
+                        onClick = {
+                            haptic(Haptic.CLICK)
+                            onPreferencesClick()
+                        },
                         modifier = Modifier.padding(end = 8.dp),
                         shape = CircleShape,
                         colors = IconButtonDefaults.filledTonalIconButtonColors(
-                            containerColor = colorScheme.surfaceContainerHigh,
+                            containerColor = buttonContainer,
                             contentColor = colorScheme.onSurface,
                         ),
                     ) {
@@ -229,9 +230,10 @@ private fun UpdatesScaffoldContent(
                         )
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = colorScheme.surface,
-                    scrolledContainerColor = colorScheme.surfaceContainer,
+                colors = TopAppBarDefaults.largeTopAppBarColors(
+                    containerColor = canvasColor,
+                    scrolledContainerColor = if (isDark) colorScheme.surfaceContainerHigh else colorScheme.surfaceContainer,
+                    titleContentColor = colorScheme.onSurface,
                 ),
                 scrollBehavior = scrollBehavior,
             )
@@ -306,8 +308,8 @@ private fun WideUpdatesScaffold(
                 .weight(1f)
                 .fillMaxHeight()
                 .verticalScroll(rememberScrollState())
-                .padding(top = 8.dp, bottom = paddingValues.calculateBottomPadding() + 24.dp),
-            verticalArrangement = Arrangement.spacedBy(18.dp),
+                .padding(top = 8.dp, bottom = paddingValues.calculateBottomPadding() + 28.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             DeviceInfoBanner(
                 maintainer = metadata.maintainer,
@@ -334,7 +336,7 @@ private fun WideUpdatesScaffold(
                 .weight(1f)
                 .fillMaxHeight()
                 .verticalScroll(rememberScrollState())
-                .padding(top = 8.dp, bottom = paddingValues.calculateBottomPadding() + 24.dp),
+                .padding(top = 8.dp, bottom = paddingValues.calculateBottomPadding() + 28.dp),
         )
     }
 }
@@ -361,7 +363,7 @@ private fun UpdatesScaffold(
             .padding(paddingValues)
             .verticalScroll(rememberScrollState())
             .padding(horizontal = 16.dp, vertical = 8.dp),
-        verticalArrangement = Arrangement.spacedBy(18.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         DeviceInfoBanner(
             maintainer = metadata.maintainer,
@@ -382,7 +384,7 @@ private fun UpdatesScaffold(
             onLocalUpdateClick = onLocalUpdateClick,
             onPreferencesClick = onPreferencesClick,
         )
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(16.dp))
     }
 }
 
@@ -444,7 +446,7 @@ private fun UpdatesActionPane(
 
     Column(
         modifier = modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(18.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         UpdatesCheck(
             model = model,
@@ -481,114 +483,24 @@ private fun UpdaterToolsSection(
     onLocalUpdateClick: () -> Unit,
     onPreferencesClick: () -> Unit,
 ) {
-    val colorScheme = MaterialTheme.colorScheme
-
-    Column(
-        modifier = Modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
-    ) {
-        Text(
-            text = stringResource(R.string.updater_section_tools),
-            style = MaterialTheme.typography.titleSmall.copy(
-                fontWeight = FontWeight.SemiBold,
-            ),
-            color = colorScheme.primary,
-            modifier = Modifier.padding(start = 4.dp, bottom = 2.dp),
+    ConnectedGroup(label = stringResource(R.string.updater_section_tools)) {
+        ConnectedNavRow(
+            title = stringResource(R.string.local_update_import),
+            summary = stringResource(R.string.local_update_import_summary),
+            icon = Icons.Rounded.FolderZip,
+            tone = ExpressiveTone.TEAL,
+            index = 0,
+            count = 2,
+            onClick = onLocalUpdateClick,
         )
-
-        Surface(
-            modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(24.dp),
-            color = colorScheme.surfaceContainerLow,
-            border = BorderStroke(1.dp, colorScheme.outlineVariant.copy(alpha = 0.36f)),
-        ) {
-            Column(modifier = Modifier.fillMaxWidth()) {
-                ToolActionRow(
-                    icon = Icons.Rounded.FolderZip,
-                    badgeColor = colorScheme.secondaryContainer,
-                    iconTint = colorScheme.onSecondaryContainer,
-                    title = stringResource(R.string.local_update_import),
-                    subtitle = stringResource(R.string.local_update_import_summary),
-                    onClick = onLocalUpdateClick,
-                )
-                HorizontalDivider(
-                    modifier = Modifier.padding(horizontal = 16.dp),
-                    thickness = 1.dp,
-                    color = colorScheme.outlineVariant.copy(alpha = 0.32f),
-                )
-                ToolActionRow(
-                    icon = Icons.Rounded.Tune,
-                    badgeColor = colorScheme.surfaceContainerHighest,
-                    iconTint = colorScheme.onSurfaceVariant,
-                    title = stringResource(R.string.menu_preferences),
-                    subtitle = stringResource(R.string.preferences_summary),
-                    onClick = onPreferencesClick,
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun ToolActionRow(
-    icon: ImageVector,
-    badgeColor: Color,
-    iconTint: Color,
-    title: String,
-    subtitle: String,
-    onClick: () -> Unit,
-) {
-    val colorScheme = MaterialTheme.colorScheme
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable(onClick = onClick)
-            .padding(horizontal = 16.dp, vertical = 14.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(14.dp),
-    ) {
-        Box(
-            modifier = Modifier
-                .size(40.dp)
-                .clip(RoundedCornerShape(13.dp))
-                .background(badgeColor),
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(
-                imageVector = icon,
-                contentDescription = null,
-                tint = iconTint,
-                modifier = Modifier.size(20.dp),
-            )
-        }
-
-        Column(
-            modifier = Modifier.weight(1f),
-            verticalArrangement = Arrangement.spacedBy(2.dp),
-        ) {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.titleSmall.copy(
-                    fontWeight = FontWeight.SemiBold,
-                ),
-                color = colorScheme.onSurface,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-            Text(
-                text = subtitle,
-                style = MaterialTheme.typography.bodySmall,
-                color = colorScheme.onSurfaceVariant,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-        }
-
-        Icon(
-            imageVector = Icons.Rounded.ChevronRight,
-            contentDescription = null,
-            tint = colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
-            modifier = Modifier.size(20.dp),
+        ConnectedNavRow(
+            title = stringResource(R.string.menu_preferences),
+            summary = stringResource(R.string.preferences_summary),
+            icon = Icons.Rounded.Tune,
+            tone = ExpressiveTone.PRIMARY,
+            index = 1,
+            count = 2,
+            onClick = onPreferencesClick,
         )
     }
 }

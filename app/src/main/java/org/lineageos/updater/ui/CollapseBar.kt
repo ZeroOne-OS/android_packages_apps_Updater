@@ -7,13 +7,14 @@
 
 package org.lineageos.updater.ui
 
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material.icons.rounded.KeyboardArrowUp
@@ -28,8 +29,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.android.settingslib.spa.debug.UiModePreviews
-import com.android.settingslib.spa.framework.theme.SettingsTheme
 import org.lineageos.updater.R
+import org.zeroone.support.expressive.Haptic
+import org.zeroone.support.expressive.ZeroOneExpressiveTheme
+import org.zeroone.support.expressive.rememberHaptic
 
 @Composable
 fun CollapseBar(
@@ -38,6 +41,9 @@ fun CollapseBar(
     onExpandedChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val haptic = rememberHaptic()
+    val isDark = isSystemInDarkTheme()
+    val colorScheme = MaterialTheme.colorScheme
     val text =
         if (expanded) {
             stringResource(R.string.see_less)
@@ -50,12 +56,15 @@ fun CollapseBar(
         contentAlignment = Alignment.Center,
     ) {
         Surface(
-            onClick = { onExpandedChange(!expanded) },
-            shape = RoundedCornerShape(50),
-            color = MaterialTheme.colorScheme.surfaceContainerHigh,
+            onClick = {
+                haptic(Haptic.CLICK)
+                onExpandedChange(!expanded)
+            },
+            shape = CircleShape,
+            color = if (isDark) colorScheme.surfaceContainerHigh else colorScheme.surfaceContainerLowest,
         ) {
             Row(
-                modifier = Modifier.padding(horizontal = 16.dp, vertical = 9.dp),
+                modifier = Modifier.padding(horizontal = 18.dp, vertical = 10.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
             ) {
@@ -63,15 +72,15 @@ fun CollapseBar(
                     imageVector =
                         if (expanded) Icons.Rounded.KeyboardArrowUp else Icons.Rounded.KeyboardArrowDown,
                     contentDescription = null,
-                    tint = MaterialTheme.colorScheme.primary,
+                    tint = colorScheme.primary,
                     modifier = Modifier.size(18.dp),
                 )
                 Text(
                     text = text,
                     style = MaterialTheme.typography.labelLarge.copy(
-                        fontWeight = FontWeight.Medium,
+                        fontWeight = FontWeight.SemiBold,
                     ),
-                    color = MaterialTheme.colorScheme.onSurface,
+                    color = colorScheme.onSurface,
                 )
             }
         }
@@ -81,7 +90,7 @@ fun CollapseBar(
 @UiModePreviews
 @Composable
 private fun CollapseBarCollapsedPreview() {
-    SettingsTheme {
+    ZeroOneExpressiveTheme {
         CollapseBar(
             expanded = false,
             hiddenItemCount = 3,
@@ -93,7 +102,7 @@ private fun CollapseBarCollapsedPreview() {
 @UiModePreviews
 @Composable
 private fun CollapseBarExpandedPreview() {
-    SettingsTheme {
+    ZeroOneExpressiveTheme {
         CollapseBar(
             expanded = true,
             hiddenItemCount = 3,

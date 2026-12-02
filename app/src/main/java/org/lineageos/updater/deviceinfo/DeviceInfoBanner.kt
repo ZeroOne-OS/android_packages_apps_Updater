@@ -18,9 +18,9 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import com.android.settingslib.spa.debug.UiModePreviews
-import com.android.settingslib.spa.framework.theme.SettingsTheme
 import org.lineageos.updater.deviceinfo.actions.DeviceInfoTvAction
 import org.lineageos.updater.util.StringUtil
+import org.zeroone.support.expressive.ZeroOneExpressiveTheme
 import java.util.Date
 
 @Composable
@@ -100,7 +100,7 @@ fun DeviceInfoBanner(
 @UiModePreviews
 @Composable
 private fun DeviceInfoBannerPreview() {
-    SettingsTheme {
+    ZeroOneExpressiveTheme {
         DeviceInfoBanner(
             buildVersion = "17",
             androidVersion = "17",

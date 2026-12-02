@@ -6,9 +6,9 @@
 
 package org.lineageos.updater.deviceinfo
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -23,8 +23,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -49,8 +47,11 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.android.settingslib.spa.debug.UiModePreviews
-import com.android.settingslib.spa.framework.theme.SettingsTheme
 import org.lineageos.updater.R
+import org.zeroone.support.expressive.ExpressiveChip
+import org.zeroone.support.expressive.ExpressiveTone
+import org.zeroone.support.expressive.ZeroOneExpressiveTheme
+import org.zeroone.support.expressive.rememberTonePair
 
 private const val MARK_ASPECT_RATIO = 440f / 82f
 
@@ -73,20 +74,20 @@ fun UpdaterCard(
     buildDate: String,
     securityPatch: String,
     modifier: Modifier = Modifier,
-    shape: Shape = RoundedCornerShape(28.dp),
+    shape: Shape = RoundedCornerShape(32.dp),
     maintainer: String? = null,
     device: String? = null,
     statusBadge: HeroStatusBadge? = null,
 ) {
-    val colorScheme = MaterialTheme.colorScheme
-    val containerColor = colorScheme.surfaceContainerHigh
-    val contentColor = colorScheme.onSurface
+    val isDark = isSystemInDarkTheme()
+    val primaryTone = rememberTonePair(ExpressiveTone.PRIMARY)
+    val tertiaryTone = rememberTonePair(ExpressiveTone.TERTIARY)
 
-    // Blend ZeroOne signature cyan/violet with dynamic Monet accents so it fits any wallpaper.
+    // Harmonize ZeroOne signature cyan/violet with dynamic Monet hero container.
     val brandCyan = colorResource(R.color.zeroone_cyan)
     val brandViolet = colorResource(R.color.zeroone_violet)
-    val accentStart = lerp(colorScheme.primary, brandCyan, 0.35f)
-    val accentEnd = lerp(colorScheme.tertiary, brandViolet, 0.35f)
+    val accentStart = lerp(primaryTone.accent, brandCyan, 0.28f)
+    val accentEnd = lerp(tertiaryTone.accent, brandViolet, 0.28f)
 
     val density = LocalDensity.current
     val markHeight = remember(density) { 30.dp }
@@ -103,20 +104,23 @@ fun UpdaterCard(
         bylineText
     }
 
-    Card(
+    val telemetryBg = if (isDark) {
+        Color.Black.copy(alpha = 0.22f)
+    } else {
+        Color.White.copy(alpha = 0.56f)
+    }
+
+    Surface(
         modifier = modifier.fillMaxWidth(),
         shape = shape,
-        border = BorderStroke(1.dp, colorScheme.outlineVariant.copy(alpha = 0.42f)),
-        colors = CardDefaults.cardColors(
-            containerColor = Color.Transparent,
-            contentColor = contentColor,
-        ),
+        color = primaryTone.container,
+        contentColor = primaryTone.onContainer,
     ) {
         UpdaterHeaderRippleBox(
-            baseColor = containerColor,
+            baseColor = primaryTone.container,
             accentStart = accentStart,
             accentEnd = accentEnd,
-            ringColor = contentColor,
+            ringColor = primaryTone.onContainer,
             modifier = Modifier.fillMaxWidth(),
         ) {
             Column(
@@ -124,7 +128,7 @@ fun UpdaterCard(
                     .fillMaxWidth()
                     .padding(horizontal = 20.dp, vertical = 20.dp),
             ) {
-                // Top utility strip: live status pill + Android release chip
+                // Top utility strip: live status pill + Android release chip (zero borders)
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -136,24 +140,15 @@ fun UpdaterCard(
                         Spacer(modifier = Modifier.width(1.dp))
                     }
 
-                    Surface(
-                        shape = RoundedCornerShape(50),
-                        color = colorScheme.surface.copy(alpha = 0.42f),
-                        border = BorderStroke(
-                            1.dp,
-                            colorScheme.outlineVariant.copy(alpha = 0.35f),
-                        ),
-                    ) {
-                        Text(
-                            text = stringResource(R.string.header_android_version, androidVersion),
-                            style = MaterialTheme.typography.labelMedium.copy(
-                                fontWeight = FontWeight.Medium,
-                            ),
-                            color = colorScheme.onSurfaceVariant,
-                            maxLines = 1,
-                            modifier = Modifier.padding(horizontal = 11.dp, vertical = 5.dp),
-                        )
-                    }
+                    ExpressiveChip(
+                        label = stringResource(R.string.header_android_version, androidVersion),
+                        containerColor = if (isDark) {
+                            Color.Black.copy(alpha = 0.24f)
+                        } else {
+                            Color.White.copy(alpha = 0.60f)
+                        },
+                        contentColor = primaryTone.onContainer,
+                    )
                 }
 
                 Spacer(modifier = Modifier.height(26.dp))
@@ -170,7 +165,7 @@ fun UpdaterCard(
                         contentDescription = stringResource(R.string.brand_name),
                         modifier = Modifier.width(markWidth),
                         contentScale = ContentScale.FillWidth,
-                        colorFilter = ColorFilter.tint(contentColor),
+                        colorFilter = ColorFilter.tint(primaryTone.onContainer),
                     )
 
                     Spacer(modifier = Modifier.height(10.dp))
@@ -181,7 +176,7 @@ fun UpdaterCard(
                             fontWeight = FontWeight.Medium,
                             letterSpacing = 0.2.sp,
                         ),
-                        color = colorScheme.onSurfaceVariant,
+                        color = primaryTone.supporting,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -189,26 +184,24 @@ fun UpdaterCard(
 
                 Spacer(modifier = Modifier.height(24.dp))
 
-                // Unified frosted telemetry strip with hairline dividers
+                // Borderless tonal telemetry strip
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(20.dp),
-                    color = colorScheme.surface.copy(alpha = 0.44f),
-                    border = BorderStroke(
-                        1.dp,
-                        colorScheme.outlineVariant.copy(alpha = 0.34f),
-                    ),
+                    shape = RoundedCornerShape(22.dp),
+                    color = telemetryBg,
                 ) {
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(IntrinsicSize.Min)
-                            .padding(vertical = 12.dp),
+                            .padding(vertical = 13.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         TelemetryColumn(
                             label = stringResource(R.string.updater_device_label),
                             value = device.orEmpty().ifBlank { DeviceInfoUtils.device },
+                            labelColor = primaryTone.supporting,
+                            valueColor = primaryTone.onContainer,
                             modifier = Modifier.weight(1f),
                         )
                         VerticalDivider(
@@ -216,11 +209,13 @@ fun UpdaterCard(
                                 .fillMaxHeight()
                                 .padding(vertical = 4.dp),
                             thickness = 1.dp,
-                            color = colorScheme.outlineVariant.copy(alpha = 0.40f),
+                            color = primaryTone.onContainer.copy(alpha = 0.14f),
                         )
                         TelemetryColumn(
                             label = stringResource(R.string.build_date),
                             value = buildDate,
+                            labelColor = primaryTone.supporting,
+                            valueColor = primaryTone.onContainer,
                             modifier = Modifier.weight(1f),
                         )
                         VerticalDivider(
@@ -228,11 +223,13 @@ fun UpdaterCard(
                                 .fillMaxHeight()
                                 .padding(vertical = 4.dp),
                             thickness = 1.dp,
-                            color = colorScheme.outlineVariant.copy(alpha = 0.40f),
+                            color = primaryTone.onContainer.copy(alpha = 0.14f),
                         )
                         TelemetryColumn(
                             label = stringResource(R.string.security_update),
                             value = securityPatch,
+                            labelColor = primaryTone.supporting,
+                            valueColor = primaryTone.onContainer,
                             modifier = Modifier.weight(1f),
                         )
                     }
@@ -245,32 +242,27 @@ fun UpdaterCard(
 @Composable
 private fun StatusChip(badge: HeroStatusBadge) {
     val colorScheme = MaterialTheme.colorScheme
-    val dotColor = when (badge.tone) {
-        HeroStatusTone.OK -> colorResource(R.color.zeroone_cyan)
-        HeroStatusTone.ACTIVE -> colorScheme.primary
-        HeroStatusTone.WARNING -> colorScheme.tertiary
-        HeroStatusTone.ERROR -> colorScheme.error
-    }
-    val container = when (badge.tone) {
-        HeroStatusTone.OK -> colorScheme.surface.copy(alpha = 0.46f)
-        HeroStatusTone.ACTIVE -> colorScheme.primaryContainer.copy(alpha = 0.80f)
-        HeroStatusTone.WARNING -> colorScheme.tertiaryContainer.copy(alpha = 0.78f)
-        HeroStatusTone.ERROR -> colorScheme.errorContainer.copy(alpha = 0.78f)
-    }
-    val textColor = when (badge.tone) {
-        HeroStatusTone.OK -> colorScheme.onSurface
-        HeroStatusTone.ACTIVE -> colorScheme.onPrimaryContainer
-        HeroStatusTone.WARNING -> colorScheme.onTertiaryContainer
-        HeroStatusTone.ERROR -> colorScheme.onErrorContainer
+    val primaryTone = rememberTonePair(ExpressiveTone.PRIMARY)
+    val mintTone = rememberTonePair(ExpressiveTone.MINT)
+    val amberTone = rememberTonePair(ExpressiveTone.AMBER)
+
+    val (dotColor, container, textColor) = when (badge.tone) {
+        HeroStatusTone.OK -> Triple(mintTone.accent, mintTone.badge, mintTone.onBadge)
+        HeroStatusTone.ACTIVE -> Triple(primaryTone.accent, primaryTone.badge, primaryTone.onBadge)
+        HeroStatusTone.WARNING -> Triple(amberTone.accent, amberTone.badge, amberTone.onBadge)
+        HeroStatusTone.ERROR -> Triple(
+            colorScheme.error,
+            colorScheme.errorContainer,
+            colorScheme.onErrorContainer,
+        )
     }
 
     Surface(
-        shape = RoundedCornerShape(50),
+        shape = CircleShape,
         color = container,
-        border = BorderStroke(1.dp, dotColor.copy(alpha = 0.35f)),
     ) {
         Row(
-            modifier = Modifier.padding(horizontal = 11.dp, vertical = 5.dp),
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(7.dp),
         ) {
@@ -282,9 +274,7 @@ private fun StatusChip(badge: HeroStatusBadge) {
             )
             Text(
                 text = badge.label,
-                style = MaterialTheme.typography.labelMedium.copy(
-                    fontWeight = FontWeight.SemiBold,
-                ),
+                style = MaterialTheme.typography.labelMedium,
                 color = textColor,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -297,6 +287,8 @@ private fun StatusChip(badge: HeroStatusBadge) {
 private fun TelemetryColumn(
     label: String,
     value: String,
+    labelColor: Color,
+    valueColor: Color,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -307,18 +299,19 @@ private fun TelemetryColumn(
         Text(
             text = label,
             style = MaterialTheme.typography.labelSmall.copy(
-                letterSpacing = 0.3.sp,
+                fontWeight = FontWeight.Medium,
+                letterSpacing = 0.2.sp,
             ),
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            color = labelColor,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
         Text(
             text = value,
             style = MaterialTheme.typography.titleSmall.copy(
-                fontWeight = FontWeight.SemiBold,
+                fontWeight = FontWeight.Bold,
             ),
-            color = MaterialTheme.colorScheme.onSurface,
+            color = valueColor,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
@@ -328,11 +321,11 @@ private fun TelemetryColumn(
 @UiModePreviews
 @Composable
 private fun UpdaterCardPreview() {
-    SettingsTheme {
+    ZeroOneExpressiveTheme {
         UpdaterCard(
             buildVersion = "17",
             androidVersion = "17",
-            buildDate = "29 Nov",
+            buildDate = "2 Dec",
             securityPatch = "Nov 2026",
             modifier = Modifier.padding(16.dp),
             maintainer = "fakhrads",

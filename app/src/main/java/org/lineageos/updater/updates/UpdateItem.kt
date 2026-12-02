@@ -9,11 +9,9 @@ package org.lineageos.updater.updates
 import android.content.Context
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -26,12 +24,12 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Archive
+import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Pause
 import androidx.compose.material.icons.outlined.PlayArrow
 import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material.icons.rounded.SystemUpdate
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -40,9 +38,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
-import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.buildAnnotatedString
@@ -51,7 +48,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import com.android.settingslib.spa.debug.UiModePreviews
-import com.android.settingslib.spa.framework.theme.SettingsTheme
 import org.lineageos.updater.R
 import org.lineageos.updater.updates.action.UpdateAction
 import org.lineageos.updater.updates.action.UpdateActionType
@@ -60,6 +56,14 @@ import org.lineageos.updater.updates.button.ActionBar
 import org.lineageos.updater.updates.button.ActionBarButton
 import org.lineageos.updater.updates.state.ProgressState
 import org.lineageos.updater.updates.state.UpdateItemState
+import org.zeroone.support.expressive.CookieIconBadge
+import org.zeroone.support.expressive.ExpressiveChip
+import org.zeroone.support.expressive.ExpressiveTone
+import org.zeroone.support.expressive.Haptic
+import org.zeroone.support.expressive.WavyLinearProgressBar
+import org.zeroone.support.expressive.ZeroOneExpressiveTheme
+import org.zeroone.support.expressive.rememberHaptic
+import org.zeroone.support.expressive.rememberTonePair
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -71,7 +75,26 @@ fun UpdateItem(
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
+    val haptic = rememberHaptic()
+    val isDark = isSystemInDarkTheme()
     val colorScheme = MaterialTheme.colorScheme
+    val itemTone = if (state.isLocal) ExpressiveTone.TEAL else ExpressiveTone.PRIMARY
+    val tonePair = rememberTonePair(itemTone)
+    val badgeBg = if (isDark) tonePair.badge else tonePair.container
+    val badgeFg = if (isDark) tonePair.onBadge else tonePair.onContainer
+
+    val baseSurface = if (isDark) colorScheme.surfaceContainerHigh else colorScheme.surfaceContainerLowest
+    val cardColor = if (state.progress != null) {
+        lerp(baseSurface, tonePair.container, if (isDark) 0.35f else 0.40f)
+    } else {
+        baseSurface
+    }
+    val insetColor = if (isDark) {
+        colorScheme.surfaceContainerHighest.copy(alpha = 0.65f)
+    } else {
+        colorScheme.surfaceContainerLow
+    }
+
     val chevronRotation by animateFloatAsState(
         targetValue = if (expanded) 180f else 0f,
         label = "update_item_chevron",
@@ -79,16 +102,8 @@ fun UpdateItem(
 
     Surface(
         modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(24.dp),
-        color = colorScheme.surfaceContainerLow,
-        border = BorderStroke(
-            width = 1.dp,
-            color = if (state.progress != null) {
-                colorScheme.primary.copy(alpha = 0.45f)
-            } else {
-                colorScheme.outlineVariant.copy(alpha = 0.38f)
-            },
-        ),
+        shape = RoundedCornerShape(28.dp),
+        color = cardColor,
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
             key(state.downloadId) {
@@ -96,38 +111,31 @@ fun UpdateItem(
                     modifier = Modifier
                         .fillMaxWidth()
                         .let { base ->
-                            if (onExpandToggle != null) base.clickable(onClick = onExpandToggle)
-                            else base
+                            if (onExpandToggle != null) {
+                                base.clickable {
+                                    haptic(Haptic.CLICK)
+                                    onExpandToggle()
+                                }
+                            } else {
+                                base
+                            }
                         }
-                        .padding(horizontal = 16.dp, vertical = 14.dp),
+                        .padding(horizontal = 18.dp, vertical = 16.dp),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    horizontalArrangement = Arrangement.spacedBy(14.dp),
                 ) {
-                    Box(
-                        modifier = Modifier
-                            .size(42.dp)
-                            .clip(RoundedCornerShape(14.dp))
-                            .background(
-                                if (state.isLocal) colorScheme.secondaryContainer
-                                else colorScheme.primaryContainer,
-                            ),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Icon(
-                            imageVector = if (state.isLocal) {
-                                Icons.Outlined.Archive
-                            } else {
-                                Icons.Rounded.SystemUpdate
-                            },
-                            contentDescription = null,
-                            tint = if (state.isLocal) {
-                                colorScheme.onSecondaryContainer
-                            } else {
-                                colorScheme.onPrimaryContainer
-                            },
-                            modifier = Modifier.size(22.dp),
-                        )
-                    }
+                    CookieIconBadge(
+                        icon = if (state.isLocal) {
+                            Icons.Outlined.Archive
+                        } else {
+                            Icons.Rounded.SystemUpdate
+                        },
+                        containerColor = badgeBg,
+                        iconTint = badgeFg,
+                        lobes = itemTone.cookieLobes,
+                        size = 44.dp,
+                        iconSize = 22.dp,
+                    )
 
                     Column(
                         modifier = Modifier.weight(1f),
@@ -136,7 +144,7 @@ fun UpdateItem(
                         Text(
                             text = state.buildDate,
                             style = MaterialTheme.typography.titleMedium.copy(
-                                fontWeight = FontWeight.SemiBold,
+                                fontWeight = FontWeight.Bold,
                             ),
                             color = colorScheme.onSurface,
                             maxLines = 1,
@@ -179,8 +187,8 @@ fun UpdateItem(
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = 16.dp),
-                        verticalArrangement = Arrangement.spacedBy(10.dp),
+                            .padding(horizontal = 18.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
                         when (val progress = state.progress) {
                             is ProgressState.Determinate -> {
@@ -228,25 +236,20 @@ fun UpdateItem(
                                     }
                                 }
 
-                                LinearProgressIndicator(
-                                    progress = { (progress.percent / 100f).coerceIn(0f, 1f) },
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .height(8.dp)
-                                        .clip(RoundedCornerShape(4.dp)),
-                                    strokeCap = StrokeCap.Round,
+                                WavyLinearProgressBar(
+                                    progress = (progress.percent / 100f).coerceIn(0f, 1f),
+                                    color = colorScheme.primary,
                                     trackColor = colorScheme.surfaceContainerHighest,
+                                    modifier = Modifier.fillMaxWidth(),
                                 )
                             }
 
                             ProgressState.Indeterminate -> {
-                                LinearProgressIndicator(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .height(8.dp)
-                                        .clip(RoundedCornerShape(4.dp)),
-                                    strokeCap = StrokeCap.Round,
+                                WavyLinearProgressBar(
+                                    progress = null,
+                                    color = colorScheme.primary,
                                     trackColor = colorScheme.surfaceContainerHighest,
+                                    modifier = Modifier.fillMaxWidth(),
                                 )
                             }
 
@@ -255,38 +258,59 @@ fun UpdateItem(
                                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                                     verticalArrangement = Arrangement.spacedBy(8.dp),
                                 ) {
-                                    MetaPill(text = stringResource(R.string.list_update_size, state.fileSize))
+                                    ExpressiveChip(
+                                        label = stringResource(R.string.list_update_size, state.fileSize),
+                                        containerColor = insetColor,
+                                        contentColor = colorScheme.onSurfaceVariant,
+                                    )
                                     if (state.androidUpdateInfo.isNotEmpty()) {
-                                        MetaPill(text = state.androidUpdateInfo)
+                                        ExpressiveChip(
+                                            label = state.androidUpdateInfo,
+                                            containerColor = insetColor,
+                                            contentColor = colorScheme.onSurfaceVariant,
+                                        )
                                     }
                                     if (state.securityUpdate.isNotEmpty()) {
-                                        MetaPill(
-                                            text = stringResource(
+                                        ExpressiveChip(
+                                            label = stringResource(
                                                 R.string.list_security_update,
                                                 state.securityUpdate,
                                             ),
+                                            containerColor = insetColor,
+                                            contentColor = colorScheme.onSurfaceVariant,
                                         )
                                     }
                                 }
 
                                 Surface(
                                     modifier = Modifier.fillMaxWidth(),
-                                    shape = RoundedCornerShape(14.dp),
-                                    color = colorScheme.surfaceContainerHigh.copy(alpha = 0.65f),
+                                    shape = RoundedCornerShape(18.dp),
+                                    color = insetColor,
                                 ) {
-                                    Text(
-                                        text = if (state.installNote == R.string.list_major_upgrade_recovery_install) {
-                                            stringResource(
-                                                state.installNote,
-                                                stringResource(R.string.brand_name),
-                                            )
-                                        } else {
-                                            stringResource(state.installNote)
-                                        },
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = colorScheme.onSurfaceVariant,
-                                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
-                                    )
+                                    Row(
+                                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Outlined.Info,
+                                            contentDescription = null,
+                                            tint = colorScheme.primary,
+                                            modifier = Modifier.size(18.dp),
+                                        )
+                                        Text(
+                                            text = if (state.installNote == R.string.list_major_upgrade_recovery_install) {
+                                                stringResource(
+                                                    state.installNote,
+                                                    stringResource(R.string.brand_name),
+                                                )
+                                            } else {
+                                                stringResource(state.installNote)
+                                            },
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = colorScheme.onSurfaceVariant,
+                                        )
+                                    }
                                 }
                             }
                         }
@@ -324,21 +348,6 @@ fun UpdateItem(
     }
 }
 
-@Composable
-private fun MetaPill(text: String) {
-    Surface(
-        shape = RoundedCornerShape(50),
-        color = MaterialTheme.colorScheme.surfaceContainerHigh,
-    ) {
-        Text(
-            text = text,
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
-        )
-    }
-}
-
 private fun UpdateAction.toActionBarButton(
     context: Context,
     onAction: (UpdateAction) -> Unit,
@@ -367,7 +376,7 @@ private fun UpdateAction.toActionBarButton(
             onClick = { onAction(this) },
         )
     } else {
-        ActionBarButton.Outlined(
+        ActionBarButton.Tonal(
             text = type.title(context),
             enabled = enabled,
             onClick = { onAction(this) },
@@ -378,11 +387,11 @@ private fun UpdateAction.toActionBarButton(
 @UiModePreviews
 @Composable
 private fun UpdateItemIdleCollapsedPreview() {
-    SettingsTheme {
+    ZeroOneExpressiveTheme {
         UpdateItem(
             state = UpdateItemState(
                 downloadId = "preview",
-                buildDate = "Nov 30",
+                buildDate = "2 Dec",
                 buildVersion = "ZeroOne 17",
                 status = "",
                 isLocal = false,
@@ -406,11 +415,11 @@ private fun UpdateItemIdleCollapsedPreview() {
 @UiModePreviews
 @Composable
 private fun UpdateItemDownloadingPreview() {
-    SettingsTheme {
+    ZeroOneExpressiveTheme {
         UpdateItem(
             state = UpdateItemState(
                 downloadId = "preview",
-                buildDate = "Nov 30",
+                buildDate = "2 Dec",
                 buildVersion = "ZeroOne 17",
                 status = "Downloading",
                 isLocal = false,

@@ -11,8 +11,8 @@ import android.os.SystemClock
 import android.text.format.DateFormat
 import android.text.format.DateUtils
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -64,6 +64,14 @@ import com.airbnb.lottie.compose.LottieConstants
 import kotlinx.coroutines.delay
 import org.lineageos.updater.R
 import org.lineageos.updater.ui.Lottie
+import org.zeroone.support.expressive.CookieIconBadge
+import org.zeroone.support.expressive.ExpressiveChip
+import org.zeroone.support.expressive.ExpressiveSectionLabel
+import org.zeroone.support.expressive.ExpressiveTone
+import org.zeroone.support.expressive.Haptic
+import org.zeroone.support.expressive.expressiveSquish
+import org.zeroone.support.expressive.rememberHaptic
+import org.zeroone.support.expressive.rememberTonePair
 import java.util.Date
 
 // Keeps checking feedback smooth without holding the user needlessly long.
@@ -134,7 +142,10 @@ private fun UpdatesHeaderBar(
     modifier: Modifier = Modifier,
 ) {
     val colorScheme = MaterialTheme.colorScheme
+    val isDark = isSystemInDarkTheme()
+    val haptic = rememberHaptic()
     val isChecking = uiState.displayedState is UpdatesCheckState.Checking
+    val buttonContainer = if (isDark) colorScheme.surfaceContainerHigh else colorScheme.surfaceContainerLowest
 
     Column(
         modifier = modifier.fillMaxWidth(),
@@ -143,7 +154,7 @@ private fun UpdatesHeaderBar(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 4.dp),
+                .padding(end = 4.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -151,19 +162,17 @@ private fun UpdatesHeaderBar(
                 modifier = Modifier.weight(1f),
                 verticalArrangement = Arrangement.spacedBy(2.dp),
             ) {
-                Text(
+                ExpressiveSectionLabel(
                     text = stringResource(R.string.updater_section_updates),
-                    style = MaterialTheme.typography.titleSmall.copy(
-                        fontWeight = FontWeight.SemiBold,
-                    ),
-                    color = colorScheme.primary,
+                    modifier = Modifier.padding(top = 4.dp, bottom = 0.dp),
                 )
                 Text(
                     text = lastCheckedText,
-                    style = MaterialTheme.typography.labelMedium,
+                    style = MaterialTheme.typography.bodySmall,
                     color = colorScheme.onSurfaceVariant,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.padding(start = 12.dp),
                 )
             }
 
@@ -176,9 +185,13 @@ private fun UpdatesHeaderBar(
                 )
             } else if (model.canCheckForUpdates) {
                 FilledTonalIconButton(
-                    onClick = onCheckClick,
+                    onClick = {
+                        haptic(Haptic.CLICK)
+                        onCheckClick()
+                    },
+                    shape = CircleShape,
                     colors = IconButtonDefaults.filledTonalIconButtonColors(
-                        containerColor = colorScheme.surfaceContainerHigh,
+                        containerColor = buttonContainer,
                         contentColor = colorScheme.onSurface,
                     ),
                 ) {
@@ -195,24 +208,21 @@ private fun UpdatesHeaderBar(
             uiState.displayedState is UpdatesCheckState.Error
         ) {
             val isOffline = uiState.displayedState is UpdatesCheckState.NoInternet
+            val amberTone = rememberTonePair(ExpressiveTone.AMBER)
             Surface(
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(18.dp),
-                color = if (isOffline) {
-                    colorScheme.tertiaryContainer.copy(alpha = 0.72f)
-                } else {
-                    colorScheme.errorContainer.copy(alpha = 0.72f)
-                },
+                shape = RoundedCornerShape(20.dp),
+                color = if (isOffline) amberTone.container else colorScheme.errorContainer,
             ) {
                 Row(
-                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
                     Icon(
                         imageVector = if (isOffline) Icons.Rounded.CloudOff else Icons.Rounded.ErrorOutline,
                         contentDescription = null,
-                        tint = if (isOffline) colorScheme.onTertiaryContainer else colorScheme.onErrorContainer,
+                        tint = if (isOffline) amberTone.onContainer else colorScheme.onErrorContainer,
                         modifier = Modifier.size(20.dp),
                     )
                     Text(
@@ -221,7 +231,7 @@ private fun UpdatesHeaderBar(
                             else R.string.updates_check_failed,
                         ),
                         style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Medium),
-                        color = if (isOffline) colorScheme.onTertiaryContainer else colorScheme.onErrorContainer,
+                        color = if (isOffline) amberTone.onContainer else colorScheme.onErrorContainer,
                     )
                 }
             }
@@ -238,18 +248,24 @@ private fun ZeroOneEmptyStatusCard(
     modifier: Modifier = Modifier,
 ) {
     val colorScheme = MaterialTheme.colorScheme
+    val isDark = isSystemInDarkTheme()
+    val haptic = rememberHaptic()
     val isChecking = uiState.displayedState is UpdatesCheckState.Checking
+    val cardColor = if (isDark) colorScheme.surfaceContainerHigh else colorScheme.surfaceContainerLowest
+    val chipBg = if (isDark) colorScheme.surfaceContainerHighest else colorScheme.surfaceContainerLow
+
+    val mintTone = rememberTonePair(ExpressiveTone.MINT)
+    val amberTone = rememberTonePair(ExpressiveTone.AMBER)
 
     Surface(
         modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(26.dp),
-        color = colorScheme.surfaceContainerLow,
-        border = BorderStroke(1.dp, colorScheme.outlineVariant.copy(alpha = 0.38f)),
+        shape = RoundedCornerShape(28.dp),
+        color = cardColor,
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 20.dp, vertical = 22.dp),
+                .padding(horizontal = 22.dp, vertical = 24.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             AnimatedContent(
@@ -274,7 +290,7 @@ private fun ZeroOneEmptyStatusCard(
                             Text(
                                 text = checkingText,
                                 style = MaterialTheme.typography.titleMedium.copy(
-                                    fontWeight = FontWeight.SemiBold,
+                                    fontWeight = FontWeight.Bold,
                                 ),
                                 color = colorScheme.onSurface,
                                 textAlign = TextAlign.Center,
@@ -282,17 +298,18 @@ private fun ZeroOneEmptyStatusCard(
                         }
 
                         UpdatesCheckState.NoInternet -> {
-                            StatusEmblem(
+                            ExpressiveStatusEmblem(
                                 icon = Icons.Rounded.CloudOff,
-                                haloColor = colorScheme.tertiaryContainer.copy(alpha = 0.45f),
-                                badgeColor = colorScheme.tertiaryContainer,
-                                iconTint = colorScheme.onTertiaryContainer,
+                                haloColor = amberTone.container.copy(alpha = 0.45f),
+                                badgeColor = if (isDark) amberTone.badge else amberTone.container,
+                                iconTint = if (isDark) amberTone.onBadge else amberTone.onContainer,
+                                lobes = ExpressiveTone.AMBER.cookieLobes,
                             )
                             Spacer(modifier = Modifier.height(14.dp))
                             Text(
                                 text = stringResource(R.string.updater_status_offline),
                                 style = MaterialTheme.typography.titleMedium.copy(
-                                    fontWeight = FontWeight.SemiBold,
+                                    fontWeight = FontWeight.Bold,
                                 ),
                                 color = colorScheme.onSurface,
                                 textAlign = TextAlign.Center,
@@ -307,17 +324,18 @@ private fun ZeroOneEmptyStatusCard(
                         }
 
                         UpdatesCheckState.Error -> {
-                            StatusEmblem(
+                            ExpressiveStatusEmblem(
                                 icon = Icons.Rounded.ErrorOutline,
                                 haloColor = colorScheme.errorContainer.copy(alpha = 0.45f),
                                 badgeColor = colorScheme.errorContainer,
                                 iconTint = colorScheme.onErrorContainer,
+                                lobes = 7,
                             )
                             Spacer(modifier = Modifier.height(14.dp))
                             Text(
                                 text = stringResource(R.string.updater_status_error),
                                 style = MaterialTheme.typography.titleMedium.copy(
-                                    fontWeight = FontWeight.SemiBold,
+                                    fontWeight = FontWeight.Bold,
                                 ),
                                 color = colorScheme.onSurface,
                                 textAlign = TextAlign.Center,
@@ -332,17 +350,18 @@ private fun ZeroOneEmptyStatusCard(
                         }
 
                         UpdatesCheckState.Idle -> {
-                            StatusEmblem(
+                            ExpressiveStatusEmblem(
                                 icon = Icons.Rounded.Verified,
-                                haloColor = colorScheme.primaryContainer.copy(alpha = 0.42f),
-                                badgeColor = colorScheme.primaryContainer,
-                                iconTint = colorScheme.primary,
+                                haloColor = mintTone.container.copy(alpha = 0.45f),
+                                badgeColor = if (isDark) mintTone.badge else mintTone.container,
+                                iconTint = if (isDark) mintTone.onBadge else mintTone.onContainer,
+                                lobes = ExpressiveTone.MINT.cookieLobes,
                             )
                             Spacer(modifier = Modifier.height(14.dp))
                             Text(
                                 text = stringResource(R.string.updates_zero_state_title),
                                 style = MaterialTheme.typography.titleMedium.copy(
-                                    fontWeight = FontWeight.SemiBold,
+                                    fontWeight = FontWeight.Bold,
                                 ),
                                 color = colorScheme.onSurface,
                                 textAlign = TextAlign.Center,
@@ -359,32 +378,28 @@ private fun ZeroOneEmptyStatusCard(
                 }
             }
 
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(14.dp))
 
-            // Subtle timestamp pill directly integrated into the card
-            Surface(
-                shape = RoundedCornerShape(50),
-                color = colorScheme.surfaceContainerHigh.copy(alpha = 0.72f),
-            ) {
-                Text(
-                    text = lastCheckedText,
-                    style = MaterialTheme.typography.labelMedium,
-                    color = colorScheme.onSurfaceVariant,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp),
-                )
-            }
+            ExpressiveChip(
+                label = lastCheckedText,
+                containerColor = chipBg,
+                contentColor = colorScheme.onSurfaceVariant,
+            )
 
             Spacer(modifier = Modifier.height(18.dp))
 
+            val buttonEnabled = model.canCheckForUpdates && !isChecking
             Button(
-                onClick = onCheckClick,
-                enabled = model.canCheckForUpdates && !isChecking,
+                onClick = {
+                    haptic(Haptic.CLICK)
+                    onCheckClick()
+                },
+                enabled = buttonEnabled,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(50.dp),
-                shape = RoundedCornerShape(50),
+                    .height(52.dp)
+                    .expressiveSquish(enabled = buttonEnabled),
+                shape = CircleShape,
                 contentPadding = PaddingValues(horizontal = 20.dp),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = colorScheme.primary,
@@ -401,7 +416,7 @@ private fun ZeroOneEmptyStatusCard(
                     Text(
                         text = stringResource(R.string.checking_for_updates),
                         style = MaterialTheme.typography.labelLarge.copy(
-                            fontWeight = FontWeight.SemiBold,
+                            fontWeight = FontWeight.Bold,
                         ),
                     )
                 } else {
@@ -414,7 +429,7 @@ private fun ZeroOneEmptyStatusCard(
                     Text(
                         text = stringResource(R.string.check_for_updates),
                         style = MaterialTheme.typography.labelLarge.copy(
-                            fontWeight = FontWeight.SemiBold,
+                            fontWeight = FontWeight.Bold,
                         ),
                     )
                 }
@@ -424,33 +439,28 @@ private fun ZeroOneEmptyStatusCard(
 }
 
 @Composable
-private fun StatusEmblem(
+private fun ExpressiveStatusEmblem(
     icon: ImageVector,
     haloColor: Color,
     badgeColor: Color,
     iconTint: Color,
+    lobes: Int,
 ) {
     Box(
         modifier = Modifier
-            .size(72.dp)
+            .size(82.dp)
             .clip(CircleShape)
             .background(haloColor),
         contentAlignment = Alignment.Center,
     ) {
-        Box(
-            modifier = Modifier
-                .size(54.dp)
-                .clip(CircleShape)
-                .background(badgeColor),
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(
-                imageVector = icon,
-                contentDescription = null,
-                tint = iconTint,
-                modifier = Modifier.size(28.dp),
-            )
-        }
+        CookieIconBadge(
+            icon = icon,
+            containerColor = badgeColor,
+            iconTint = iconTint,
+            lobes = lobes,
+            size = 60.dp,
+            iconSize = 28.dp,
+        )
     }
 }
 

@@ -1,5 +1,6 @@
 /*
  * SPDX-FileCopyrightText: The LineageOS Project
+ * SPDX-FileCopyrightText: ZeroOne OS
  * SPDX-License-Identifier: Apache-2.0
  */
 
@@ -13,7 +14,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import com.android.settingslib.spa.framework.compose.LocalNavController
 import com.android.settingslib.spa.framework.compose.NavControllerWrapper
-import com.android.settingslib.spa.framework.theme.SettingsTheme
+import org.zeroone.support.expressive.ZeroOneExpressiveTheme
 
 class PreferencesActivity : ComponentActivity() {
 
@@ -28,7 +29,7 @@ class PreferencesActivity : ComponentActivity() {
                 }
             }
             CompositionLocalProvider(LocalNavController provides navController) {
-                SettingsTheme {
+                ZeroOneExpressiveTheme {
                     PreferencesScreen()
                 }
             }
