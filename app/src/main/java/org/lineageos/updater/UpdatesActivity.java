@@ -156,11 +156,7 @@ public class UpdatesActivity extends UpdatesScaffoldActivity implements UpdateIm
         }
 
         if (update == null) {
-            new AlertDialog.Builder(this)
-                    .setTitle(R.string.local_update_import)
-                    .setMessage(R.string.local_update_import_failure)
-                    .setPositiveButton(android.R.string.ok, null)
-                    .show();
+            onImportFailed(getString(R.string.local_update_import_failure));
             return;
         }
 
@@ -169,6 +165,20 @@ public class UpdatesActivity extends UpdatesScaffoldActivity implements UpdateIm
                 .setMessage(getString(
                         R.string.local_update_import_success_message,
                         StringUtil.formatBuildDate(this, update.getTimestamp())))
+                .setPositiveButton(android.R.string.ok, null)
+                .show();
+    }
+
+    @Override
+    public void onImportFailed(String reason) {
+        if (importDialog != null) {
+            importDialog.dismiss();
+            importDialog = null;
+        }
+
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.local_update_import_failure)
+                .setMessage(reason)
                 .setPositiveButton(android.R.string.ok, null)
                 .show();
     }

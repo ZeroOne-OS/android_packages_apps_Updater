@@ -103,4 +103,26 @@
     <string name="local_update_import">Pembaruan lokal</string>
     <string name="updater_build_unofficial">Tidak resmi</string>
     <string name="updater_maintainer_by">oleh <xliff:g id="maintainer" example="NurKeinNeid">%1$s</xliff:g></string>
+    <string name="local_update_error_not_zip">File ini bukan zip yang valid, atau terpotong. Unduh ulang.</string>
+    <string name="local_update_error_not_ota">Zip ini bukan paket pembaruan Android.</string>
+    <string name="local_update_error_not_ab">Paket ini bukan OTA A/B, jadi tidak bisa dipasang lewat updater. Flash lewat recovery.</string>
+    <string name="local_update_error_wrong_device">Paket ini untuk <xliff:g id="package_device" example="onyx">%1$s</xliff:g>, bukan untuk perangkat ini (<xliff:g id="device" example="onyx">%2$s</xliff:g>).</string>
+    <string name="local_update_error_downgrade">Paket ini lebih lama dari build yang terpasang. Updater tidak bisa downgrade; flash lewat recovery dan wipe data.</string>
+    <string name="local_update_error_damaged">File pembaruan rusak atau tidak lengkap: payload-nya tidak cocok dengan checksum. Unduh ulang.</string>
+    <string name="local_update_error_incomplete">Hanya sebagian file yang terbaca. Tunggu sampai unduhan selesai, lalu coba lagi.</string>
+    <string name="local_update_error_space">Penyimpanan tidak cukup. Impor butuh ruang kosong <xliff:g id="size" example="4.2 GB">%1$s</xliff:g>.</string>
+    <string name="local_update_error_copy">File tidak bisa disalin. Pastikan file masih ada dan penyimpanan tidak penuh.</string>
+    <string name="install_error_damaged">Data pembaruan rusak. Unduh ulang paketnya.</string>
+    <string name="install_error_signature">Paket ditandatangani dengan key yang berbeda dari build terpasang. Flash lewat recovery.</string>
+    <string name="install_error_write">Gagal menulis slot yang tidak aktif. Reboot lalu coba lagi; kalau tetap gagal, flash lewat recovery.</string>
+    <string name="install_error_postinstall">Langkah post-install build baru gagal.</string>
+    <string name="install_error_wrong_type">Paket inkremental ini tidak cocok dengan build terpasang. Pakai paket full.</string>
+    <string name="install_error_downgrade">Paket lebih lama dari build terpasang. Downgrade harus lewat recovery dan wipe data.</string>
+    <string name="install_error_not_active">Pembaruan terpasang tapi tidak bisa dijadikan slot boot berikutnya.</string>
+    <string name="install_error_space">Penyimpanan tidak cukup untuk memasang pembaruan.</string>
+    <string name="install_error_device_corrupted">Ada partisi yang gagal verifikasi. Flash paket full lewat recovery.</string>
+    <string name="install_error_overlayfs">Overlayfs (adb remount) aktif. Jalankan adb enable-verity lalu reboot dulu.</string>
+    <string name="install_error_busy">Pembaruan lain masih diproses. Tunggu sampai selesai atau reboot, lalu coba lagi.</string>
+    <string name="install_error_unknown">Installer melaporkan error yang tidak terduga.</string>
+    <string name="install_error_with_code"><xliff:g id="reason" example="Data pembaruan rusak.">%1$s</xliff:g> (error <xliff:g id="code" example="29">%2$d</xliff:g>)</string>
 </resources>

@@ -11,6 +11,7 @@ object Constants {
      * Internal preferences
      */
     const val PREF_INSTALL_AGAIN = "install_again"
+    const val PREF_INSTALL_ERROR_CODE = "install_error_code"
     const val PREF_INSTALL_NEW_TIMESTAMP = "install_new_timestamp"
     const val PREF_INSTALL_NOTIFIED = "install_notified"
     const val PREF_INSTALL_OLD_TIMESTAMP = "install_old_timestamp"

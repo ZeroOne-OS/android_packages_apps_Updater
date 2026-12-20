@@ -10,18 +10,21 @@ import android.app.Activity;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.ParcelFileDescriptor;
+import android.text.format.Formatter;
 import android.util.Log;
 
 import org.lineageos.updater.controller.UpdaterController;
 import org.lineageos.updater.data.Update;
 import org.lineageos.updater.data.UpdateStatus;
 import org.lineageos.updater.misc.Utils;
+import org.lineageos.updater.util.LocalUpdateVerifier;
 import org.lineageos.updater.util.OtaMetadataParser;
 
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InterruptedIOException;
 
 public class UpdateImporter {
     private static final int REQUEST_PICK = 9061;
@@ -69,6 +72,8 @@ public class UpdateImporter {
             File importedFile = null;
             try {
                 importedFile = importFile(uri);
+                // Check the copy, which is what update_engine will read.
+                LocalUpdateVerifier.INSTANCE.verify(activity, importedFile);
 
                 final Update update = buildLocalUpdate(importedFile);
                 addUpdate(update);
@@ -79,8 +84,14 @@ public class UpdateImporter {
                 if (importedFile != null) {
                     importedFile.delete();
                 }
+                if (e instanceof InterruptedIOException) {
+                    return;
+                }
 
-                activity.runOnUiThread(() -> callbacks.onImportCompleted(null));
+                final String reason = e instanceof LocalUpdateVerifier.VerificationException
+                        ? e.getMessage()
+                        : activity.getString(R.string.local_update_error_copy);
+                activity.runOnUiThread(() -> callbacks.onImportFailed(reason));
             }
         });
         workingThread.start();
@@ -103,17 +114,44 @@ public class UpdateImporter {
         if (outFile.exists()) {
             outFile.delete();
         }
-        final FileOutputStream oStream = new FileOutputStream(outFile);
 
-        int read;
-        final byte[] buffer = new byte[4096];
-        while ((read = iStream.read(buffer)) > 0) {
-            oStream.write(buffer, 0, read);
+        // The copy needs the package size again on /data; keep 512 MiB for the system.
+        final long sourceSize = parcelDescriptor.getStatSize();
+        final long needed = sourceSize + (512L << 20);
+        if (sourceSize > 0 && downloadDir.getUsableSpace() < needed) {
+            iStream.close();
+            parcelDescriptor.close();
+            throw new LocalUpdateVerifier.VerificationException(activity.getString(
+                    R.string.local_update_error_space,
+                    Formatter.formatShortFileSize(activity, needed)));
         }
-        oStream.flush();
-        oStream.close();
-        iStream.close();
-        parcelDescriptor.close();
+
+        final FileOutputStream oStream = new FileOutputStream(outFile);
+        long copied = 0;
+        try {
+            int read;
+            final byte[] buffer = new byte[1 << 20];
+            while ((read = iStream.read(buffer)) > 0) {
+                if (Thread.currentThread().isInterrupted()) {
+                    throw new InterruptedIOException("Import cancelled");
+                }
+                oStream.write(buffer, 0, read);
+                copied += read;
+            }
+            oStream.flush();
+            // Make sure the copy is on disk before update_engine reads it.
+            oStream.getFD().sync();
+        } finally {
+            oStream.close();
+            iStream.close();
+            parcelDescriptor.close();
+        }
+        if (sourceSize > 0 && copied != sourceSize) {
+            // The provider handed over less than the file size (e.g. a download that is
+            // still being written).
+            throw new LocalUpdateVerifier.VerificationException(
+                    activity.getString(R.string.local_update_error_incomplete));
+        }
 
         outFile.setReadable(true, false);
 
@@ -144,5 +182,7 @@ public class UpdateImporter {
         void onImportStarted();
 
         void onImportCompleted(Update update);
+
+        void onImportFailed(String reason);
     }
 }

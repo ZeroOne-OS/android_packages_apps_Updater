@@ -20,6 +20,7 @@ import android.text.format.Formatter;
 import android.util.Log;
 
 import androidx.core.app.NotificationCompat;
+import androidx.preference.PreferenceManager;
 
 import org.lineageos.updater.R;
 import org.lineageos.updater.UpdaterApplication;
@@ -28,8 +29,10 @@ import org.lineageos.updater.UpdatesActivity;
 import org.lineageos.updater.data.Update;
 import org.lineageos.updater.data.UpdateStatus;
 import org.lineageos.updater.data.UserPreferencesRepository;
+import org.lineageos.updater.misc.Constants;
 import org.lineageos.updater.misc.Utils;
 import org.lineageos.updater.notifications.NotificationHelper;
+import org.lineageos.updater.util.InstallErrors;
 import org.lineageos.updater.util.InstallUtils;
 import org.lineageos.updater.util.OtaMetadataParser;
 import org.lineageos.updater.util.StringUtil;
@@ -431,6 +434,14 @@ public class UpdaterService extends Service {
                 mNotificationBuilder.setSmallIcon(android.R.drawable.stat_sys_warning);
                 mNotificationBuilder.setProgress(0, 0, false);
                 String text = getString(R.string.installing_update_error);
+                int errorCode = PreferenceManager.getDefaultSharedPreferences(this)
+                        .getInt(Constants.PREF_INSTALL_ERROR_CODE, -1);
+                if (errorCode >= 0) {
+                    String reason = InstallErrors.INSTANCE.describe(this, errorCode);
+                    mNotificationBuilder.setStyle(
+                            new NotificationCompat.BigTextStyle().bigText(reason));
+                    text = text + ": " + reason;
+                }
                 mNotificationBuilder.setContentText(text);
                 mNotificationBuilder.setTicker(text);
                 mNotificationBuilder.setOngoing(false);

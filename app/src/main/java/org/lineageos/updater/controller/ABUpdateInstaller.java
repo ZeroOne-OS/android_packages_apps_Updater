@@ -21,6 +21,7 @@ import org.lineageos.updater.data.UserPreferencesRepository;
 import org.lineageos.updater.download.SingleRangeHttpFetcher;
 import org.lineageos.updater.misc.Constants;
 import org.lineageos.updater.misc.Utils;
+import org.lineageos.updater.util.InstallErrors;
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -106,6 +107,7 @@ class ABUpdateInstaller {
         @Override
         public void onPayloadApplicationComplete(int errorCode) {
             if (errorCode != UpdateEngine.ErrorCodeConstants.SUCCESS) {
+                recordInstallError(errorCode);
                 installationDone(false);
                 Update update = mUpdaterController.getUpdate(mDownloadId);
                 mUpdaterController.setUpdate(mDownloadId, update.toBuilder()
@@ -116,6 +118,14 @@ class ABUpdateInstaller {
             }
         }
     };
+
+    private void recordInstallError(int errorCode) {
+        Log.e(TAG, "update_engine failed with " + errorCode + ": "
+                + InstallErrors.INSTANCE.describe(mContext, errorCode));
+        PreferenceManager.getDefaultSharedPreferences(mContext).edit()
+                .putInt(Constants.PREF_INSTALL_ERROR_CODE, errorCode)
+                .apply();
+    }
 
     static synchronized boolean isInstallingUpdate(Context context) {
         SharedPreferences pref = PreferenceManager.getDefaultSharedPreferences(context);
@@ -274,6 +284,10 @@ class ABUpdateInstaller {
 
         applyPerformanceMode(mUserPreferencesRepository.getAbPerfModeBlocking());
 
+        PreferenceManager.getDefaultSharedPreferences(mContext).edit()
+                .remove(Constants.PREF_INSTALL_ERROR_CODE)
+                .apply();
+
         try {
             mUpdateEngine.applyPayload(url, offset, size, headerKeyValuePairs);
         } catch (ServiceSpecificException e) {
@@ -285,7 +299,14 @@ class ABUpdateInstaller {
                 mUpdaterController.notifyUpdateChange(mDownloadId);
                 return;
             }
-            throw e;
+            // update_engine refused the payload before starting (e.g. it is busy or the
+            // metadata is invalid): report it like a failed install instead of crashing.
+            recordInstallError(e.errorCode);
+            Update update = mUpdaterController.getUpdate(mDownloadId);
+            mUpdaterController.setUpdate(mDownloadId,
+                    update.withStatus(UpdateStatus.INSTALLATION_FAILED));
+            mUpdaterController.notifyUpdateChange(mDownloadId);
+            return;
         }
 
         Update update = mUpdaterController.getUpdate(mDownloadId);

@@ -213,4 +213,27 @@
     <string name="local_update_import_success_message">Build date: <xliff:g id="build_date" example="Apr 27">%1$s</xliff:g>\n\nTap the imported update to view available actions.</string>
     <string name="local_update_import_failure">Failed to import local update</string>
     <string name="local_update_name">Local update</string>
+    <!-- Local update checks and install failure reasons -->
+    <string name="local_update_error_not_zip">This is not a valid zip file, or it was cut off. Download it again.</string>
+    <string name="local_update_error_not_ota">This zip is not an Android update package.</string>
+    <string name="local_update_error_not_ab">This package is not an A/B OTA, so the updater cannot install it. Flash it from recovery.</string>
+    <string name="local_update_error_wrong_device">This package is for <xliff:g id="package_device" example="onyx">%1$s</xliff:g>, not for this device (<xliff:g id="device" example="onyx">%2$s</xliff:g>).</string>
+    <string name="local_update_error_downgrade">This package is older than the installed build. The updater cannot downgrade; flash it from recovery and wipe data.</string>
+    <string name="local_update_error_damaged">The update file is damaged or incomplete: its payload does not match its checksum. Download it again.</string>
+    <string name="local_update_error_incomplete">Only part of the file could be read. Wait until the download has finished, then try again.</string>
+    <string name="local_update_error_space">Not enough free storage. The import needs <xliff:g id="size" example="4.2 GB">%1$s</xliff:g> free.</string>
+    <string name="local_update_error_copy">The file could not be copied. Check that it still exists and that storage is not full.</string>
+    <string name="install_error_damaged">The update data is damaged. Download the package again.</string>
+    <string name="install_error_signature">The package is signed with a different key than the installed build. Flash it from recovery.</string>
+    <string name="install_error_write">Writing the inactive slot failed. Reboot and try again; if it keeps failing, flash from recovery.</string>
+    <string name="install_error_postinstall">The post-install step of the new build failed.</string>
+    <string name="install_error_wrong_type">This incremental package does not match the installed build. Use a full package.</string>
+    <string name="install_error_downgrade">The package is older than the installed build. Downgrades need recovery and a data wipe.</string>
+    <string name="install_error_not_active">The update was installed but could not be set as the next boot slot.</string>
+    <string name="install_error_space">Not enough free storage to install the update.</string>
+    <string name="install_error_device_corrupted">A partition failed verification. Flash a full package from recovery.</string>
+    <string name="install_error_overlayfs">Overlayfs (adb remount) is active. Run adb enable-verity and reboot first.</string>
+    <string name="install_error_busy">Another update is still being processed. Wait for it to finish or reboot, then try again.</string>
+    <string name="install_error_unknown">The installer reported an unexpected error.</string>
+    <string name="install_error_with_code"><xliff:g id="reason" example="The update data is damaged.">%1$s</xliff:g> (error <xliff:g id="code" example="29">%2$d</xliff:g>)</string>
 </resources>
