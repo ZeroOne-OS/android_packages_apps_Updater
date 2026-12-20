@@ -18,12 +18,14 @@ object InstallErrors {
         9,  // kDownloadTransferError
         10, // kPayloadHashMismatchError
         11, // kPayloadSizeMismatchError
+        13, // kDownloadNewPartitionInfoError
         21, // kDownloadInvalidMetadataMagicString
         23, // kDownloadManifestParseError
         27, // kDownloadOperationHashVerificationError
         28, // kDownloadOperationExecutionError
         29, // kDownloadOperationHashMismatch
         32, // kDownloadInvalidMetadataSize
+        38, // kDownloadOperationHashMissingError
     )
 
     private val SIGNATURE = setOf(
@@ -35,6 +37,7 @@ object InstallErrors {
         25, // kDownloadMetadataSignatureVerificationError
         26, // kDownloadMetadataSignatureMismatch
         33, // kDownloadInvalidMetadataSignature
+        39, // kDownloadMetadataSignatureMissingError
     )
 
     private val WRITE = setOf(
@@ -44,6 +47,8 @@ object InstallErrors {
         14, // kDownloadWriteError
         15, // kNewRootfsVerificationError
         16, // kNewKernelVerificationError
+        20, // kDownloadStateInitializationError
+        47, // kFilesystemVerifierError
         56, // kVerityCalculationError
     )
 
