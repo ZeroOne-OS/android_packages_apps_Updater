@@ -7,32 +7,30 @@
 package org.lineageos.updater.deviceinfo.actions
 
 import android.content.ActivityNotFoundException
-import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.util.Log
 import androidx.core.net.toUri
+import org.lineageos.updater.deviceinfo.DeviceInfoUtils
 
 private const val TAG = "Updater"
-private const val CHANGELOG_ACTIVITY = "org.zeroone.changelog.MainActivity"
+/** ZeroOne Hub is built into Settings. */
+private const val HUB_PACKAGE = "com.android.settings"
+private const val HUB_ACTION = "org.zeroone.hub.OPEN"
+private const val HUB_EXTRA_PAGE = "org.zeroone.hub.extra.PAGE"
+private const val HUB_PAGE_CHANGELOG = "changelog"
+private const val CHANGELOG_URL = "https://github.com/ZeroOne-OS/OTA/blob/zero-17/changelog/%s.md"
 
-/** Product package first. The suffix is the sideloaded debug build. */
-private val CHANGELOG_PACKAGES = arrayOf(
-    "org.zeroone.changelog",
-    "org.zeroone.changelog.dev",
-)
-
+/** The changelog is a page of ZeroOne Hub. Without the Hub, the same file opens in the browser. */
 fun openChangelog(context: Context) {
-    // Do not look the activity up first. Updater cannot see other packages, so that
-    // check always fails and the tap returns without starting anything.
-    for (packageName in CHANGELOG_PACKAGES) {
-        val intent = Intent().setComponent(ComponentName(packageName, CHANGELOG_ACTIVITY))
-        try {
-            context.startActivity(intent)
-            return
-        } catch (_: ActivityNotFoundException) {
-            Log.w(TAG, "Changelog is not installed in $packageName")
-        }
+    val intent = Intent(HUB_ACTION)
+        .setPackage(HUB_PACKAGE)
+        .putExtra(HUB_EXTRA_PAGE, HUB_PAGE_CHANGELOG)
+    try {
+        context.startActivity(intent)
+    } catch (e: ActivityNotFoundException) {
+        Log.w(TAG, "ZeroOne Hub is not installed", e)
+        openExternalUrl(context, CHANGELOG_URL.format(DeviceInfoUtils.device))
     }
 }
 

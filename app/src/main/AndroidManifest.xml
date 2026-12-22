@@ -23,8 +23,7 @@
 
     <!-- Updater targets a recent SDK, so other packages are hidden unless named here. -->
     <queries>
-        <package android:name="org.zeroone.changelog" />
-        <package android:name="org.zeroone.changelog.dev" />
+        <package android:name="com.android.settings" />
     </queries>
 
     <application
