@@ -199,7 +199,11 @@ public class UpdaterService extends Service {
             boolean canStreamUpdate = InstallUtils.canStreamUpdate(update,
                     mUserPreferencesRepository.getStreamUpdatesBlocking());
             if (!canStreamUpdate && !update.getStatus().hasVerifiedPackage()) {
-                throw new IllegalArgumentException(update.getDownloadId() + " is not verified");
+                Log.e(TAG, "Not verified: " + downloadId);
+                mUpdaterController.setUpdate(downloadId,
+                        update.withStatus(UpdateStatus.INSTALLATION_FAILED));
+                mUpdaterController.notifyUpdateChange(downloadId);
+                return START_NOT_STICKY;
             }
             try {
                 if (canStreamUpdate || new OtaMetadataParser(update.getFile()).isABUpdate()) {

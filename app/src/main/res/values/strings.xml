@@ -226,6 +226,7 @@
     <string name="install_error_damaged">The update data is damaged. Download the package again.</string>
     <string name="install_error_signature">The package is signed with a different key than the installed build. Flash it from recovery.</string>
     <string name="install_error_write">Writing the inactive slot failed. Reboot and try again; if it keeps failing, flash from recovery.</string>
+    <string name="install_error_not_encrypted">The storage of this phone is not encrypted, so updates can\'t be installed from here. Back up your data, then flash the package from recovery.</string>
     <string name="install_error_postinstall">The post-install step of the new build failed.</string>
     <string name="install_error_wrong_type">This incremental package does not match the installed build. Use a full package.</string>
     <string name="install_error_downgrade">The package is older than the installed build. Downgrades need recovery and a data wipe.</string>

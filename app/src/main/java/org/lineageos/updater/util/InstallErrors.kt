@@ -6,6 +6,7 @@
 package org.lineageos.updater.util
 
 import android.content.Context
+import java.io.File
 import org.lineageos.updater.R
 
 /**
@@ -57,8 +58,25 @@ object InstallErrors {
         63, // kPostInstallMountError
     )
 
+    /**
+     * An update keeps what does not fit into the super partition in a file on /data, which the
+     * system can only use when /data is on device-mapper, as Android's metadata encryption has it.
+     * It is not after encryption was turned off by a mod or another recovery: then no update can be
+     * installed while Android runs (kInstallDeviceOpenError; gsid says why in the log).
+     */
+    private fun dataEncrypted(): Boolean = runCatching {
+        File("/proc/self/mounts").useLines { lines ->
+            lines.map { it.split(' ') }
+                .filter { it.size > 1 && it[1] == "/data" }
+                .all { it[0].startsWith("/dev/block/dm-") }
+        }
+    }.getOrDefault(true)
+
     fun describe(context: Context, errorCode: Int): String {
         val res = when (errorCode) {
+            7 /* kInstallDeviceOpenError */ ->
+                if (dataEncrypted()) R.string.install_error_write
+                else R.string.install_error_not_encrypted
             in DAMAGED -> R.string.install_error_damaged
             in SIGNATURE -> R.string.install_error_signature
             in WRITE -> R.string.install_error_write
