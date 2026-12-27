@@ -56,12 +56,13 @@ import org.lineageos.updater.updates.button.ActionBar
 import org.lineageos.updater.updates.button.ActionBarButton
 import org.lineageos.updater.updates.state.ProgressState
 import org.lineageos.updater.updates.state.UpdateItemState
-import org.zeroone.support.expressive.CookieIconBadge
 import org.zeroone.support.expressive.ExpressiveChip
 import org.zeroone.support.expressive.ExpressiveTone
 import org.zeroone.support.expressive.Haptic
+import org.zeroone.support.expressive.RowBadge
 import org.zeroone.support.expressive.WavyLinearProgressBar
 import org.zeroone.support.expressive.ZeroOneExpressiveTheme
+import org.zeroone.support.expressive.rememberGrounds
 import org.zeroone.support.expressive.rememberHaptic
 import org.zeroone.support.expressive.rememberTonePair
 
@@ -80,20 +81,14 @@ fun UpdateItem(
     val colorScheme = MaterialTheme.colorScheme
     val itemTone = if (state.isLocal) ExpressiveTone.TEAL else ExpressiveTone.PRIMARY
     val tonePair = rememberTonePair(itemTone)
-    val badgeBg = if (isDark) tonePair.badge else tonePair.container
-    val badgeFg = if (isDark) tonePair.onBadge else tonePair.onContainer
 
-    val baseSurface = if (isDark) colorScheme.surfaceContainerHigh else colorScheme.surfaceContainerLowest
+    val baseSurface = rememberGrounds().row
     val cardColor = if (state.progress != null) {
         lerp(baseSurface, tonePair.container, if (isDark) 0.35f else 0.40f)
     } else {
         baseSurface
     }
-    val insetColor = if (isDark) {
-        colorScheme.surfaceContainerHighest.copy(alpha = 0.65f)
-    } else {
-        colorScheme.surfaceContainerLow
-    }
+    val insetColor = rememberGrounds().well
 
     val chevronRotation by animateFloatAsState(
         targetValue = if (expanded) 180f else 0f,
@@ -124,18 +119,7 @@ fun UpdateItem(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(14.dp),
                 ) {
-                    CookieIconBadge(
-                        icon = if (state.isLocal) {
-                            Icons.Outlined.Archive
-                        } else {
-                            Icons.Rounded.SystemUpdate
-                        },
-                        containerColor = badgeBg,
-                        iconTint = badgeFg,
-                        lobes = itemTone.cookieLobes,
-                        size = 44.dp,
-                        iconSize = 22.dp,
-                    )
+                    RowBadge(if (state.isLocal) Icons.Outlined.Archive else Icons.Rounded.SystemUpdate, turn = 0)
 
                     Column(
                         modifier = Modifier.weight(1f),

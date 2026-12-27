@@ -7,7 +7,6 @@
 
 package org.lineageos.updater.ui
 
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -32,6 +31,7 @@ import com.android.settingslib.spa.debug.UiModePreviews
 import org.lineageos.updater.R
 import org.zeroone.support.expressive.Haptic
 import org.zeroone.support.expressive.ZeroOneExpressiveTheme
+import org.zeroone.support.expressive.rememberGrounds
 import org.zeroone.support.expressive.rememberHaptic
 
 @Composable
@@ -42,7 +42,6 @@ fun CollapseBar(
     modifier: Modifier = Modifier,
 ) {
     val haptic = rememberHaptic()
-    val isDark = isSystemInDarkTheme()
     val colorScheme = MaterialTheme.colorScheme
     val text =
         if (expanded) {
@@ -61,7 +60,7 @@ fun CollapseBar(
                 onExpandedChange(!expanded)
             },
             shape = CircleShape,
-            color = if (isDark) colorScheme.surfaceContainerHigh else colorScheme.surfaceContainerLowest,
+            color = rememberGrounds().row,
         ) {
             Row(
                 modifier = Modifier.padding(horizontal = 18.dp, vertical = 10.dp),
