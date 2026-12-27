@@ -30,6 +30,7 @@ class UpdatesRepository(
     private val networkDataSource: UpdatesNetworkDataSource,
     private val deviceInfoDataSource: DeviceInfoNetworkDataSource,
     private val localDataSource: UpdatesLocalDataSource,
+    private val onChecked: (newest: Update?) -> Unit,
 ) {
     private val _deviceMetadata = MutableStateFlow(DeviceMetadata())
     val deviceMetadata: StateFlow<DeviceMetadata> = _deviceMetadata.asStateFlow()
@@ -73,6 +74,9 @@ class UpdatesRepository(
         val networkUpdates = withContext(Dispatchers.IO) {
             networkDataSource.fetchUpdates().map { it.toUpdate() }.filter { filterUpdates(it) }
         }
+
+        // All of these can be installed on what runs now
+        onChecked(networkUpdates.maxByOrNull { it.timestamp })
 
         if (networkUpdates.isEmpty()) return System.currentTimeMillis()
 

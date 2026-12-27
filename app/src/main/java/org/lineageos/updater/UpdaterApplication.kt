@@ -11,6 +11,7 @@ import com.android.settingslib.spa.framework.common.SpaEnvironment
 import com.android.settingslib.spa.framework.common.SpaEnvironmentFactory
 import kotlinx.coroutines.MainScope
 import org.lineageos.updater.data.AppStateRepository
+import org.lineageos.updater.data.UpdateSignal
 import org.lineageos.updater.data.UpdatesRepository
 import org.lineageos.updater.data.UserPreferencesRepository
 import org.lineageos.updater.data.source.local.UpdatesDatabase
@@ -43,6 +44,7 @@ class UpdaterApplication : Application() {
             networkDataSource = networkDataSource,
             deviceInfoDataSource = deviceInfoDataSource,
             localDataSource = localDataSource,
+            onChecked = { newest -> UpdateSignal.write(this, newest) },
         )
     }
 
