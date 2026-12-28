@@ -8,7 +8,9 @@ package org.lineageos.updater
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.BugReport
+import androidx.compose.material.icons.rounded.Campaign
 import androidx.compose.material.icons.rounded.CloudDownload
+import androidx.compose.material.icons.rounded.Code
 import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.PhoneAndroid
 import androidx.compose.runtime.Composable
@@ -36,6 +38,8 @@ fun DeviceLinksRow(
     val context = LocalContext.current
     val downloadsUrl = stringResource(R.string.menu_downloads_url, DeviceInfoUtils.device)
     val reportIssueUrl = stringResource(R.string.report_issue_url)
+    val channelUrl = stringResource(R.string.channel_url)
+    val liveChangelogUrl = stringResource(R.string.live_changelog_url)
     val telegramUrl = metadata.telegram?.takeIf(String::isNotBlank) ?: DeviceMetadata.DEFAULT_TELEGRAM
 
     Section(title = stringResource(R.string.updater_section_resources), modifier = modifier) {
@@ -62,6 +66,18 @@ fun DeviceLinksRow(
             summary = stringResource(R.string.updater_link_telegram_sub),
             painter = painterResource(R.drawable.ic_telegram),
             onClick = { openExternalUrl(context, telegramUrl) },
+        )
+        ZeroOneRow(
+            title = stringResource(R.string.updater_link_channel),
+            summary = stringResource(R.string.updater_link_channel_sub),
+            icon = Icons.Rounded.Campaign,
+            onClick = { openExternalUrl(context, channelUrl) },
+        )
+        ZeroOneRow(
+            title = stringResource(R.string.updater_link_live_changelog),
+            summary = stringResource(R.string.updater_link_live_changelog_sub),
+            icon = Icons.Rounded.Code,
+            onClick = { openExternalUrl(context, liveChangelogUrl) },
         )
         ZeroOneRow(
             title = stringResource(R.string.report_issues),

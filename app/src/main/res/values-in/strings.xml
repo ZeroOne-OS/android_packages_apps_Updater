@@ -131,4 +131,8 @@
     <string name="updater_link_device_changelogs">Device changelogs</string>
     <string name="updater_link_device_changelogs_sub">Perubahan khusus HP ini</string>
     <string name="updater_link_issues_sub">Lewat grup Telegram</string>
+    <string name="updater_link_channel">Update ROM</string>
+    <string name="updater_link_channel_sub">Channel Telegram berisi setiap build baru</string>
+    <string name="updater_link_live_changelog">Live changelog</string>
+    <string name="updater_link_live_changelog_sub">Channel Telegram berisi setiap perubahan source</string>
 </resources>

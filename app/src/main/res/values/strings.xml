@@ -240,4 +240,10 @@
     <string name="install_error_busy">Another update is still being processed. Wait for it to finish or reboot, then try again.</string>
     <string name="install_error_unknown">The installer reported an unexpected error.</string>
     <string name="install_error_with_code"><xliff:g id="reason" example="The update data is damaged.">%1$s</xliff:g> (error <xliff:g id="code" example="29">%2$d</xliff:g>)</string>
+    <string name="channel_url" translatable="false">https://t.me/zerooneupdate</string>
+    <string name="live_changelog_url" translatable="false">https://t.me/zeroonegithub</string>
+    <string name="updater_link_channel">ROM updates</string>
+    <string name="updater_link_channel_sub">Telegram channel with every new build</string>
+    <string name="updater_link_live_changelog">Live changelog</string>
+    <string name="updater_link_live_changelog_sub">Telegram channel with every change to the source</string>
 </resources>
