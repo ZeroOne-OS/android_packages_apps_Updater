@@ -6,6 +6,7 @@ package org.lineageos.updater;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.app.BackgroundServiceStartNotAllowedException;
 import android.content.BroadcastReceiver;
 import android.content.ComponentName;
 import android.content.Context;
@@ -15,6 +16,7 @@ import android.content.ServiceConnection;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.IBinder;
+import android.util.Log;
 import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
@@ -32,7 +34,10 @@ import java.util.Objects;
 
 public class UpdatesActivity extends UpdatesScaffoldActivity implements UpdateImporter.Callbacks {
 
+    private static final String TAG = "UpdatesActivity";
+
     private UpdaterService mUpdaterService;
+    private boolean mServiceStarted;
     private BroadcastReceiver mBroadcastReceiver;
 
     private UpdatesViewModel mViewModel;
@@ -85,7 +90,7 @@ public class UpdatesActivity extends UpdatesScaffoldActivity implements UpdateIm
     public void onStart() {
         super.onStart();
         Intent intent = new Intent(this, UpdaterService.class);
-        startService(intent);
+        startUpdaterService();
         bindService(intent, mConnection, Context.BIND_AUTO_CREATE);
 
         IntentFilter intentFilter = new IntentFilter();
@@ -94,6 +99,28 @@ public class UpdatesActivity extends UpdatesScaffoldActivity implements UpdateIm
         intentFilter.addAction(UpdaterController.ACTION_INSTALL_PROGRESS);
         intentFilter.addAction(UpdaterController.ACTION_UPDATE_REMOVED);
         registerReceiver(mBroadcastReceiver, intentFilter, Context.RECEIVER_NOT_EXPORTED);
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (!mServiceStarted) {
+            startUpdaterService();
+        }
+    }
+
+    /**
+     * The page can be started behind the lock screen, where the app still counts as in the
+     * background and may not start services. onResume() tries again once the page is in front.
+     */
+    private void startUpdaterService() {
+        try {
+            startService(new Intent(this, UpdaterService.class));
+            mServiceStarted = true;
+        } catch (BackgroundServiceStartNotAllowedException e) {
+            Log.w(TAG, "Cannot start the service yet", e);
+            mServiceStarted = false;
+        }
     }
 
     @Override
