@@ -18,19 +18,27 @@ private const val TAG = "Updater"
 private const val HUB_PACKAGE = "com.android.settings"
 private const val HUB_ACTION = "org.zeroone.hub.OPEN"
 private const val HUB_EXTRA_PAGE = "org.zeroone.hub.extra.PAGE"
-private const val HUB_PAGE_CHANGELOG = "changelog"
+private const val HUB_PAGE_SOURCE_CHANGELOGS = "changelog"
+private const val HUB_PAGE_DEVICE_CHANGELOGS = "changelog/device"
 private const val CHANGELOG_URL = "https://github.com/ZeroOne-OS/OTA/blob/zero-17/changelog/%s.md"
 
-/** The changelog is a page of ZeroOne Hub. Without the Hub, the same file opens in the browser. */
-fun openChangelog(context: Context) {
+/** What changed in ZeroOne OS on every phone. */
+fun openSourceChangelogs(context: Context) = openChangelogs(context, HUB_PAGE_SOURCE_CHANGELOGS, "source")
+
+/** What only concerns this phone. */
+fun openDeviceChangelogs(context: Context) =
+    openChangelogs(context, HUB_PAGE_DEVICE_CHANGELOGS, DeviceInfoUtils.device)
+
+/** The changelogs are pages of ZeroOne Hub. Without the Hub, the same file opens in the browser. */
+private fun openChangelogs(context: Context, page: String, file: String) {
     val intent = Intent(HUB_ACTION)
         .setPackage(HUB_PACKAGE)
-        .putExtra(HUB_EXTRA_PAGE, HUB_PAGE_CHANGELOG)
+        .putExtra(HUB_EXTRA_PAGE, page)
     try {
         context.startActivity(intent)
     } catch (e: ActivityNotFoundException) {
         Log.w(TAG, "ZeroOne Hub is not installed", e)
-        openExternalUrl(context, CHANGELOG_URL.format(DeviceInfoUtils.device))
+        openExternalUrl(context, CHANGELOG_URL.format(file))
     }
 }
 

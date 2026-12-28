@@ -138,7 +138,10 @@
     <string name="updater_section_updates">Available updates</string>
     <string name="updater_section_resources">Resources &amp; community</string>
     <string name="updater_section_tools">System tools</string>
-    <string name="updater_link_changelog_sub">What\'s new</string>
+    <string name="updater_link_source_changelogs">Source changelogs</string>
+    <string name="updater_link_source_changelogs_sub">What changed in ZeroOne OS on every phone</string>
+    <string name="updater_link_device_changelogs">Device changelogs</string>
+    <string name="updater_link_device_changelogs_sub">What only concerns this phone</string>
     <string name="updater_link_downloads_sub">ROM archive</string>
     <string name="updater_link_telegram_sub">Support group</string>
     <string name="updater_link_issues_sub">Bug tracker</string>
