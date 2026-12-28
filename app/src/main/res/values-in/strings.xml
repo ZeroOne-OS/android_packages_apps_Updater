@@ -130,4 +130,5 @@
     <string name="updater_link_source_changelogs_sub">Perubahan ZeroOne OS di semua HP</string>
     <string name="updater_link_device_changelogs">Device changelogs</string>
     <string name="updater_link_device_changelogs_sub">Perubahan khusus HP ini</string>
+    <string name="updater_link_issues_sub">Lewat grup Telegram</string>
 </resources>

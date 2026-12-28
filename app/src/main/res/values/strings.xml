@@ -117,7 +117,7 @@
     <string name="security_update">Security update</string>
     <string name="show_changelog">Recent changes</string>
     <string name="report_issues">Report issues</string>
-    <string name="report_issue_url" translatable="false">https://bugs.fakhrads.dev</string>
+    <string name="report_issue_url" translatable="false">https://t.me/zerooneos_chats</string>
     <string name="header_review_updates">Review updates and recent changes on</string>
     <string name="header_download_url" translatable="false">https://github.com/ZeroOne-Android</string>
     <string name="updater_link_telegram">Telegram</string>
@@ -144,7 +144,7 @@
     <string name="updater_link_device_changelogs_sub">What only concerns this phone</string>
     <string name="updater_link_downloads_sub">ROM archive</string>
     <string name="updater_link_telegram_sub">Support group</string>
-    <string name="updater_link_issues_sub">Bug tracker</string>
+    <string name="updater_link_issues_sub">In the Telegram group</string>
     <string name="updater_device_label">Device</string>
     <string name="updater_last_checked_never">Not checked yet</string>
 

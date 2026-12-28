@@ -11,6 +11,6 @@ data class DeviceMetadata(
     val telegram: String? = DEFAULT_TELEGRAM,
 ) {
     companion object {
-        const val DEFAULT_TELEGRAM = "https://t.me/onlydev_group"
+        const val DEFAULT_TELEGRAM = "https://t.me/zerooneos_chats"
     }
 }
