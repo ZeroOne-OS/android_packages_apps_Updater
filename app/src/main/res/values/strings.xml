@@ -119,7 +119,7 @@
     <string name="report_issues">Report issues</string>
     <string name="report_issue_url" translatable="false">https://t.me/zerooneos_chats</string>
     <string name="header_review_updates">Review updates and recent changes on</string>
-    <string name="header_download_url" translatable="false">https://github.com/ZeroOne-Android</string>
+    <string name="header_download_url" translatable="false">https://zerooneos.org/download/</string>
     <string name="updater_link_telegram">Telegram</string>
     <string name="updater_link_downloads">Downloads</string>
     <string name="updater_build_official">Official build</string>
@@ -199,7 +199,7 @@
 
     <string name="blocked_update_dialog_title">Update blocked</string>
     <string name="blocked_update_dialog_message">This update cannot be installed using the updater app.  Please read <xliff:g id="info_url">%1$s</xliff:g> for more information.</string>
-    <string name="blocked_update_info_url" translatable="false">https://github.com/ZeroOne-Android</string>
+    <string name="blocked_update_info_url" translatable="false">https://zerooneos.org/wiki/install/#updating</string>
 
     <string name="blocked_update_dialog_title_downgrade">Downgrade blocked</string>
     <string name="blocked_update_dialog_message_downgrade">This update is older than the current system and cannot be installed.</string>
