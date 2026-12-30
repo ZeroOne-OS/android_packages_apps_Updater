@@ -27,6 +27,7 @@ public class HttpURLConnectionClient implements DownloadClient {
 
     // Ref: mozilla-mobile/firefox-android AbstractFetchDownloadService.CHUNK_SIZE
     private static final int CHUNK_SIZE = 32 * 1024;
+    private static final int RESUME_RETRIES = 3;
 
     private HttpURLConnection mClient;
 
@@ -278,6 +279,16 @@ public class HttpURLConnectionClient implements DownloadClient {
 
                 if (mUseDuplicateLinks && isRedirectCode(responseCode)) {
                     handleDuplicateLinks();
+                    responseCode = mClient.getResponseCode();
+                }
+
+                // A CDN that tries to cache the file may send all of it at first when it is asked
+                // for the rest only
+                for (int i = 0; i < RESUME_RETRIES && mResume && !isInterrupted()
+                        && responseCode == HttpURLConnection.HTTP_OK; i++) {
+                    Log.d(TAG, "Got the whole file instead of the rest, asking again");
+                    changeClientUrl(mClient.getURL());
+                    mClient.connect();
                     responseCode = mClient.getResponseCode();
                 }
 

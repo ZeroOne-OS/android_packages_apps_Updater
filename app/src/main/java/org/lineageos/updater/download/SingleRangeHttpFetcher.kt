@@ -27,7 +27,13 @@ class SingleRangeHttpFetcher(private val url: String) {
             .header("User-Agent", System.getProperty("http.agent")!!)
             .build()
 
-        client.newCall(request).execute().use { response ->
+        var response = client.newCall(request).execute()
+        // A CDN that tries to cache the file may send all of it at first
+        if (response.code == HttpURLConnection.HTTP_OK) {
+            response.close()
+            response = client.newCall(request).execute()
+        }
+        response.use {
             if (response.code != HttpURLConnection.HTTP_PARTIAL) {
                 throw IOException(
                     "Server does not support range requests: expected HTTP 206, " +
